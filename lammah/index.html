@@ -132,14 +132,15 @@ function home(fresh={}){
   <section class="band grid"><div class="acts">
   <div class="act"><h2>تدريب منوّع</h2><p>${m.practiceN} ${m.practiceN>2&&m.practiceN<11?'أسئلة':'سؤالاً'} من المحاور الأربعة، مع الشرح بعد كل إجابة.</p><button class="b p" data-go="practice" ${ready?'':'disabled'}>ابدأ التدريب</button></div>
   <div class="act"><h2>اختبار محاكٍ</h2><p>حتى ${m.mock.n} سؤالاً بوقت محدد، والنتيجة في النهاية.</p><button class="b p" data-go="mock" ${ready?'':'disabled'}>ابدأ الاختبار</button></div>
-  <div class="act"><h2>راجع أخطاءك</h2><p>${m.wrong?`أسئلة تنتظر محاولة ثانية: ${m.wrong}`:'لا أخطاء تنتظرك الآن.'}</p><button class="b" data-go="review" ${m.wrong?'':'disabled'}>أعد المحاولة</button></div></div>
+  <div class="act"><h2>تحدَّ نفسك</h2><p>${m.level<3?`أسئلة ${LV[m.level+1]}`:'أصعب أسئلة مستواك'}. تكسب بها نقاطاً، ولا تؤثر في لوحاتك.${m.chal?` محاولاتك: ${m.chal}.`:''}</p><div class="row"><button class="b p" data-go="cpractice" ${ready?'':'disabled'}>تدريب</button><button class="b" data-go="cmock" ${ready?'':'disabled'}>اختبار محاكٍ</button></div></div>
+<div class="act"><h2>راجع أخطاءك</h2><p>${m.wrong?`أسئلة تنتظر محاولة ثانية: ${m.wrong}`:'لا أخطاء تنتظرك الآن.'}</p><button class="b" data-go="review" ${m.wrong?'':'disabled'}>أعد المحاولة</button></div></div>
   <div class="two" style="margin-top:14px"><div><h2>حصيلتك</h2><div class="facts num" style="margin-top:10px"><div><b class="big">${m.points}</b>نقطة</div><div><b class="big">${m.streak}</b>أيام متتالية</div><div><b class="big">${pct(m.right,m.tried)}</b>صحيحة من أول محاولة</div></div></div>
   <div><h2>اختباراتك المحاكية</h2>${m.mocks.length?m.mocks.slice(-5).map(x=>`<div class="bar" style="--c:var(--sci)"><span>${new Date(x[0]).toLocaleDateString('ar-SA-u-ca-gregory-nu-latn',{day:'numeric',month:'long'})}</span><i><b style="width:${x[1]/x[2]*100}%"></b></i><b class="num">${pct(x[1],x[2])}</b></div>`).join(''):'<p class="mute" style="margin-top:8px">ستظهر نتائجك هنا بعد أول اختبار.</p>'}</div></div></section>${foot()}</main>`);
 }
-async function start(kind,axis){
+async function start(kind,axis,up){
   wait('نجهّز أسئلتك…');
-  try{const r=await call('session',{code:S.me.code,kind,axis});
-    S.run={...r,i:0,a:r.qs.map(()=>({c:0,s:0,sent:0})),before:S.me};
+  try{const r=await call('session',{code:S.me.code,kind,axis,up:up?1:0});
+    S.run={...r,up:r.up||0,i:0,a:r.qs.map(()=>({c:0,s:0,sent:0})),before:S.me};
     /* تُجهّز الصور والمعادلات قبل أول سؤال حتى يكون الانتقال فورياً */
     const ready=r.qs.filter(q=>q.img).map(q=>{const i=new Image();i.src=q.img;q.pic=i;return i.decode().catch(()=>{})});if(r.qs.some(q=>/\$/.test(q.text+q.opts.join()+(q.explain||''))))ready.push(katexLoad());
     await Promise.race([Promise.all(ready),new Promise(k=>setTimeout(k,2500))]);
@@ -151,7 +152,7 @@ function leave(){const r=S.run;r.a[r.i].s+=Math.min(600,(Date.now()-r.t0)/1000);
 const stepCls=i=>{const r=S.run,x=r.a[i];return (i===r.i?'cur ':'')+(x.c?r.kind==='mock'?'did':x.c===r.qs[i].answer?'y':'n':'')};
 function quiz(){
   const r=S.run,q=r.qs[r.i],a=r.a[r.i],mock=r.kind==='mock',last=r.i===r.qs.length-1;
-  show(`<main class="quiz"><div class="row sp">${axl(q.axis)}<div class="row">${mock?'<b id="clock" class="num big" style="font-size:24px"></b>':''}<button class="b s" data-go="quit">${mock?'إنهاء':'خروج'}</button></div></div>
+  show(`<main class="quiz"><div class="row sp"><span class="row" style="gap:10px">${axl(q.axis)}${r.up?'<b style="color:var(--math)">تحدٍّ</b>':''}</span><div class="row">${mock?'<b id="clock" class="num big" style="font-size:24px"></b>':''}<button class="b s" data-go="quit">${mock?'إنهاء':'خروج'}</button></div></div>
   <div class="steps">${r.qs.map((_,i)=>mock?`<button class="${stepCls(i)}" data-jump="${i}" aria-label="السؤال ${i+1}">${i+1}</button>`:`<span class="${stepCls(i)}">${i+1}</span>`).join('')}</div>
   ${q.text?`<h1 class="q" style="font-family:inherit">${tx(q.text)}</h1>`:''}${q.img?'<div class="qi" id="qpic"></div>':''}
   <div class="opts">${q.opts.map((o,i)=>`<button class="opt ${a.c===i+1?'sel':''}" data-opt="${i+1}"><b>${AB[i]}</b><span>${tx(o)}</span></button>`).join('')}</div><div id="exp" role="status"></div>
@@ -174,7 +175,7 @@ function answer(n){
 /* إرسال الإجابات: تُحفظ على الجهاز حتى يؤكد الخادم وصولها */
 async function send(p){const l=JSON.parse(mem.get('pend')||'[]');if(!l.some(x=>x.batch===p.batch)){l.push(p);mem.set('pend',JSON.stringify(l.slice(-20)))}
   const r=await call('submit',p);mem.set('pend',JSON.stringify(JSON.parse(mem.get('pend')||'[]').filter(x=>x.batch!==p.batch)));return r}
-function pack(r,all){const out=[];r.a.forEach((a,i)=>{if((a.c||all)&&!a.sent){out.push({q:r.qs[i].id,c:a.c,s:Math.round(a.s)});a.sent=1}});return {code:S.me.code,kind:r.kind,batch:uid(),answers:out}}
+function pack(r,all){const out=[];r.a.forEach((a,i)=>{if((a.c||all)&&!a.sent){out.push({q:r.qs[i].id,c:a.c,s:Math.round(a.s)});a.sent=1}});return {code:S.me.code,kind:r.kind,up:r.up?1:0,batch:uid(),answers:out}}
 function flush(){const p=pack(S.run);if(p.answers.length)return S.run.job=send(p).then(x=>S.me=x.me,()=>{})}
 async function finish(payload){
   const r=S.run;if(!r||r.busy)return;r.busy=1;clearInterval(clock);if(!payload)leave();
@@ -320,6 +321,7 @@ const VIEWS={
     <section class="card"><h2>أداء الطلاب حسب المحور</h2><div style="margin-top:12px">${Object.entries(d.axes).map(([a,v])=>`<div class="bar" style="--c:var(--${a})" title="${v.r} من ${v.n}"><span>${AX[a]}</span><i><b style="width:${v.n?v.r/v.n*100:0}%"></b></i><b class="num">${pct(v.r,v.n)}</b></div>`).join('')}</div><p class="mute" style="font-size:14px;margin-top:10px">دقة أول محاولة، ويُحتسب كل سؤال مرة واحدة لكل طالب.</p></section>
     <section class="card"><h2>المستويات</h2><table><thead><tr><th>المستوى</th><th>الطلاب</th><th>الأسئلة</th></tr></thead><tbody>${[1,2,3].map(l=>`<tr><td><b>${LV[l]}</b><br><span class="mute" style="font-size:14px">${LG[l]}</span></td><td class="num">${d.levels[l].s}</td><td class="num">${d.levels[l].q}</td></tr>`).join('')}</tbody></table><p class="mute" style="margin-top:10px">إجمالي الأسئلة في البنك: ${d.bank}</p></section>
     <section class="card"><h2>الأسئلة الأصعب على الطلاب</h2>${d.hard.length?d.hard.map(q=>`<div class="hard"><p>${tx(q.text||'سؤال مصوّر')}</p><span class="num" style="text-align:center"><b>${pct(q.bad,q.n)}</b><br><span class="mute" style="font-size:13px">أخطأ ${q.bad}/${q.n}</span></span><button class="b s" data-edit="${h(q.id)}">تعديل</button></div>`).join(''):'<p class="mute">تظهر الأسئلة هنا بعد أن يجيب عنها 3 طلاب على الأقل.</p>'}</section></div>
+    <section class="card"><h2>تحدَّ نفسك</h2>${k.ch?`<div class="facts num" style="margin-top:10px"><div><b class="big">${k.ch}</b>طالباً جرّبوه</div><div><b class="big">${k.chN}</b>إجابة</div><div><b class="big">${pct(k.chR,k.chN)}</b>دقة</div><div><b class="big">${k.chM}</b>اختباراً محاكياً</div></div><p class="mute" style="font-size:14px;margin-top:8px">أسئلة المستوى الأعلى، ولطلبة المستوى الثالث أصعب أسئلة مستواهم. لا تدخل في نسب المحاور أعلاه.</p>`:'<p class="mute" style="margin-top:8px">لم يجرّبه أحد بعد.</p>'}</section>
     <section class="card"><h2>تقييم الطلاب للمنصة</h2>${d.rate.n?`<div class="rate" style="margin-top:8px"><div><b class="big num">${d.rate.avg.toFixed(1)}</b> من 5<br>${stars(Math.round(d.rate.avg))}<br><span class="mute num" style="font-size:14px">عدد المقيّمين: ${d.rate.n} من ${k.total}</span></div><div>${d.rate.notes.length?`<b>أحدث الملاحظات</b>${d.rate.notes.map(x=>`<div class="note">${stars(x.s)}<p>${h(x.t)}</p><button class="b s" data-hide="${h(x.id)}">إخفاء</button></div>`).join('')}`:'<p class="mute">لا توجد ملاحظات مكتوبة بعد.</p>'}</div></div>`:'<p class="mute" style="margin-top:8px">يظهر المتوسط هنا بعد أول تقييم من الطلاب.</p>'}</section>`);
   },
   async students(){S.stu=await T('students');S.stu.sort((a,b)=>b.last-a.last);stuPage('')},
@@ -364,6 +366,7 @@ const GO={
   login:()=>loginView(),gate:()=>S.me?home():gate(),home:()=>{const f=S.fresh;S.fresh=null;home(f||{})},
   out:()=>{if(demo){S.me=null;return gate()}ask('تسجيل الخروج؟',`احفظ رمزك ${S.me.code} لتعود إلى تقدمك.`,'خروج',()=>{mem.set('code');S.me=null;gate()})},
   practice:e=>start('practice',e.dataset.axis),mock:()=>ask('جاهز للاختبار؟','يبدأ الوقت فوراً، وتستطيع التنقل بين الأسئلة قبل الإنهاء.','ابدأ الآن',()=>start('mock')),review:()=>start('review'),
+  cpractice:()=>start('practice',null,1),cmock:()=>ask('جاهز للتحدي؟',`اختبار محاكٍ ${S.me.level<3?'بأسئلة '+LV[S.me.level+1]+' ووقته':'بأصعب أسئلة مستواك'}. يبدأ الوقت فوراً.`,'ابدأ الآن',()=>start('mock',null,1)),
   next:()=>{leave();S.run.i++;quiz()},prev:()=>{leave();S.run.i--;quiz()},
   finish:()=>{const r=S.run,n=r.a.filter(a=>!a.c).length;if(r.kind==='mock')ask('إنهاء الاختبار؟',n?`بقي ${n} من الأسئلة بلا إجابة.`:'أجبت عن كل الأسئلة.','إنهاء وعرض النتيجة',()=>finish());else finish()},
   quit:()=>{if(S.run.kind==='mock')return GO.finish();if(S.run.a.some(a=>a.c))finish();else home()},resend:()=>finish(S.run.pay),
