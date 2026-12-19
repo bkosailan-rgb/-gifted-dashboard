@@ -85,10 +85,10 @@ const G={3:'الثالث الابتدائي',4:'الرابع الابتدائي'
 const LV={1:'المستوى الأول',2:'المستوى الثاني',3:'المستوى الثالث'},LG={1:'الثالث إلى الخامس الابتدائي',2:'السادس الابتدائي إلى الثاني المتوسط',3:'الثالث المتوسط والأول الثانوي'};
 const AB=['أ','ب','ج','د','هـ'],demo=typeof DEMO!=='undefined';
 /* النسخة الإنجليزية: الأسئلة والخيارات والشروح من اليسار إلى اليمين، والحروف لاتينية */
-const EN=()=>!!(S.me&&S.me.lang==='en'),L8=()=>EN()?['A','B','C','D','E']:AB;
+const EN=()=>!!(S.me&&S.me.lang==='en'&&!S.teach),AXE={flex:'Mental Flexibility',sci:'Scientific & Mechanical Reasoning',lang:'Linguistic Reasoning & Reading Comprehension',math:'Mathematical & Spatial Reasoning'},AXN=a=>EN()?AXE[a]:AX[a],L8=()=>EN()?['A','B','C','D','E']:AB;
 const mem={get(k){try{return localStorage.getItem('lam_'+k)}catch(e){return null}},set(k,v){try{v==null?localStorage.removeItem('lam_'+k):localStorage.setItem('lam_'+k,v)}catch(e){}}};
 const pct=(r,n)=>n?Math.round(r/n*100)+'%':'—',ic=(a,c='')=>`<svg class="${c}" aria-hidden="true"><use href="#${a}"/></svg>`;
-const axl=a=>`<span class="ax" style="--c:var(--${a})">${ic(a)}${AX[a]}</span>`;
+const axl=a=>`<span class="ax" style="--c:var(--${a})">${ic(a)}<bdi${EN()?' lang="en"':''}>${AXN(a)}</bdi></span>`;
 const dur=s=>{const m=Math.round(s/60);return m<60?m+' د':Math.floor(m/60)+' س '+m%60+' د'};
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,10);
 const sel=(o,v)=>Object.entries(o).map(([k,t])=>`<option value="${k}" ${String(v)===k?'selected':''}>${t}</option>`).join('');
@@ -115,7 +115,7 @@ const tx=s=>h(s).replace(EQ,m=>`<bdi dir="ltr"${m.length<15?' class="k"':''}>${m
 async function math(root){const l=[...root.querySelectorAll('.tex')];if(!l.length)return;await katexLoad();if(window.katex)l.forEach(e=>{if(e.dataset.k)return;const t=e.textContent;e.dataset.k=1;katex.render(t,e,{throwOnError:false})})}
 function ask(title,text,yes,fn,danger){dlg.innerHTML=`<h2>${h(title)}</h2><p style="margin:10px 0 18px">${h(text)}</p><div class="row"><button class="b p" id="dy">${h(yes)}</button><button class="b" id="dn">رجوع</button></div>`;dlg.showModal();$('#dn').onclick=()=>dlg.close();$('#dy').onclick=()=>{dlg.close();fn()}}
 const head=(x='')=>`<header class="${S.teach?'':'sky'}"><span class="logo">${ic('eye','eye')}${h(S.hello.title)}</span>${x}</header>`;
-const board=(a,v,fresh=0)=>{const on=v.lit%20||(v.lit?20:0),full=Math.floor(Math.max(0,v.lit-1)/20);return `<button class="board" style="--c:var(--${a})" data-go="practice" data-axis="${a}"><span class="tiles">${Array.from({length:20},(_,i)=>ic(a,i<on?i>=on-fresh?'on new':'on':'')).join('')}</span><b>${AX[a]}</b><small>${v.total?`أتقنت ${v.lit} من ${v.total}${full?` · لوحات مكتملة: ${full}`:''}`:'لا أسئلة بعد'}</small></button>`};
+const board=(a,v,fresh=0)=>{const on=v.lit%20||(v.lit?20:0),full=Math.floor(Math.max(0,v.lit-1)/20);return `<button class="board" style="--c:var(--${a})" data-go="practice" data-axis="${a}"><span class="tiles">${Array.from({length:20},(_,i)=>ic(a,i<on?i>=on-fresh?'on new':'on':'')).join('')}</span><b${EN()?' dir="ltr" lang="en"':''}>${AXN(a)}</b><small>${v.total?`أتقنت ${v.lit} من ${v.total}${full?` · لوحات مكتملة: ${full}`:''}`:'لا أسئلة بعد'}</small></button>`};
 
 /* ---------- الطالب ---------- */
 function gate(msg=''){
@@ -194,7 +194,7 @@ function result(){
   Object.keys(AX).forEach(a=>fresh[a]=Math.max(0,S.me.axes[a].lit-r.before.axes[a].lit));S.fresh=fresh;
   const lit=Object.values(fresh).reduce((a,b)=>a+b,0),bad=r.qs.map((q,i)=>[q,r.a[i]]).filter(([q,a])=>a.c!==q.answer);
   show(head()+`<main><section class="band sky" style="padding-top:12px"><h1 class="num">${ok} من ${n} إجابات صحيحة</h1><p style="margin-top:8px">${lit?`أضأت ${lit} من البلاطات الجديدة، و`:''}رصيدك الآن ${S.me.points} نقطة.</p><div class="row" style="margin-top:18px"><button class="b p" data-go="home">شاهد لوحاتك</button>${r.kind!=='mock'?'<button class="b" data-go="practice">تدريب جديد</button>':''}</div></section>
-  <section class="band grid"><h2>أداؤك حسب المحور</h2><div style="max-width:640px">${Object.entries(by).map(([a,b])=>`<div class="bar" style="--c:var(--${a})"><span>${AX[a]}</span><i><b style="width:${b[0]/b[1]*100}%"></b></i><b class="num">${b[0]}/${b[1]}</b></div>`).join('')}</div>
+  <section class="band grid"><h2>أداؤك حسب المحور</h2><div style="max-width:640px">${Object.entries(by).map(([a,b])=>`<div class="bar" style="--c:var(--${a})"><span>${AXN(a)}</span><i><b style="width:${b[0]/b[1]*100}%"></b></i><b class="num">${b[0]}/${b[1]}</b></div>`).join('')}</div>
   ${rateBox()}
   ${bad.length?`<h2>تعلّم من هذه</h2>${bad.map(([q,a])=>`<div class="card">${axl(q.axis)}<p class="q" style="font-size:17px"${EN()?' dir="ltr" lang="en"':''}>${tx(q.text)}</p>${q.img?`<div class="qi"><img alt="شكل السؤال" src="${h(q.img)}"></div>`:''}<p><b>الصحيح:</b> <bdi${EN()?' dir="ltr" lang="en"':''}>${L8()[q.answer-1]}. ${tx(q.opts[q.answer-1])}</bdi></p><p class="mute">${a.c?`إجابتك: <bdi${EN()?' dir="ltr" lang="en"':''}>${L8()[a.c-1]}. ${tx(q.opts[a.c-1])}</bdi>`:'لم تجب عن هذا السؤال'}</p>${q.explain?`<div class="ex"${EN()?' dir="ltr" lang="en"':''}>${tx(q.explain)}</div>`:''}${FILM.can(q)?`<div style="margin-top:12px"><button class="b p" data-film="${r.qs.indexOf(q)}">شاهد الشرح</button></div>`:''}</div>`).join('')}`:'<p>أجبت عن كل الأسئلة إجابة صحيحة.</p>'}</section></main>`);
 }
