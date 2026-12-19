@@ -170,7 +170,7 @@ function answer(n){
   if(mock){bs.forEach((b,i)=>b.classList.toggle('sel',i+1===n));return}
   const ok=n===q.answer;
   bs.forEach((b,i)=>{b.disabled=true;const y=i+1===q.answer,w=i+1===n&&!y;if(y||w){b.classList.add(y?'y':'n');b.insertAdjacentHTML('beforeend',y?'<em>الإجابة الصحيحة</em>':'<em>إجابتك</em>')}});
-  const e=$('#exp'),x=$('#nx');e.innerHTML=`<div class="ex"${EN()?' dir="ltr" lang="en"':''}><b>${ok?'أحسنت، إجابة صحيحة.':'ليست هذه، وهذا هو السبب:'}</b>\n${tx(q.explain||'لا يوجد شرح لهذا السؤال.')}${FILM.can(q)?`<div style="margin-top:12px"><button class="b${ok?'':' p'}" data-film="${r.i}">شاهد الشرح</button></div>`:''}</div>`;math(e);
+  const e=$('#exp'),x=$('#nx');e.innerHTML=`<div class="ex"${EN()?' dir="ltr" lang="en"':''}><b>${EN()?(ok?'Well done, correct answer.':'Not quite. Here is why:'):(ok?'أحسنت، إجابة صحيحة.':'ليست هذه، وهذا هو السبب:')}</b>\n${tx(q.explain||(EN()?'No explanation for this question.':'لا يوجد شرح لهذا السؤال.'))}${FILM.can(q)?`<div style="margin-top:12px"><button class="b${ok?'':' p'}" data-film="${r.i}">شاهد الشرح</button></div>`:''}</div>`;math(e);
   x.disabled=false;x.textContent=last?'عرض النتيجة':'التالي';x.focus({preventScroll:true});e.firstChild.scrollIntoView({block:'nearest'});
   if(r.a.filter(z=>z.c&&!z.sent).length>=5)flush();
 }
