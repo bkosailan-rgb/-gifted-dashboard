@@ -140,9 +140,11 @@ function home(fresh={}){
   <div class="two" style="margin-top:14px"><div><h2>${TT('حصيلتك','Your progress')}</h2><div class="facts num" style="margin-top:10px"><div><b class="big">${m.points}</b>${TT('نقطة','points')}</div><div><b class="big">${m.streak}</b>${TT('أيام متتالية','days in a row')}</div><div><b class="big">${pct(m.right,m.tried)}</b>${TT('صحيحة من أول محاولة','correct on first try')}</div></div></div>
   <div><h2>${TT('اختباراتك المحاكية','Your mock tests')}</h2>${m.mocks.length?m.mocks.slice(-5).map(x=>`<div class="bar" style="--c:var(--sci)"><span>${new Date(x[0]).toLocaleDateString(EN()?'en-GB':'ar-SA-u-ca-gregory-nu-latn',{day:'numeric',month:'long'})}</span><i><b style="width:${x[1]/x[2]*100}%"></b></i><b class="num">${pct(x[1],x[2])}</b></div>`).join(''):`<p class="mute" style="margin-top:8px">${TT('ستظهر نتائجك هنا بعد أول اختبار.','Your results will appear here after your first test.')}</p>`}</div></div></section>${foot()}</main>`);
 }
+/* خلط ترتيب الخيارات عند كل ظهور، ما عدا خيارات «الشكل أ» التي تشير إلى رسم السؤال. pm[الموضع الجديد] = الموضع الأصلي */
+function mix(q){q.pm=null;if(!q.opts||q.opts.length<3||q.opts.some(o=>/^(الشكل [أبجده]|Figure [A-E])$/.test(String(o).trim())))return;const pm=q.opts.map((_,i)=>i);for(let i=pm.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pm[i],pm[j]]=[pm[j],pm[i]]}const o=q.opts;q.opts=pm.map(i=>o[i]);if(q.answer)q.answer=pm.indexOf(q.answer-1)+1;q.pm=pm}
 async function start(kind,axis,up){
   wait(TT('نجهّز أسئلتك…','Preparing your questions…'));
-  try{const r=await call('session',{code:S.me.code,kind,axis,up:up?1:0});
+  try{const r=await call('session',{code:S.me.code,kind,axis,up:up?1:0});r.qs.forEach(mix);
     S.run={...r,up:r.up||0,i:0,a:r.qs.map(()=>({c:0,s:0,sent:0})),before:S.me};
     /* تُجهّز الصور والمعادلات قبل أول سؤال حتى يكون الانتقال فورياً */
     const ready=r.qs.filter(q=>q.img).map(q=>{const i=new Image();i.src=q.img;q.pic=i;return i.decode().catch(()=>{})});if(r.qs.some(q=>/\$/.test(q.text+q.opts.join()+(q.explain||''))))ready.push(katexLoad());
@@ -178,13 +180,13 @@ function answer(n){
 /* إرسال الإجابات: تُحفظ على الجهاز حتى يؤكد الخادم وصولها */
 async function send(p){const l=JSON.parse(mem.get('pend')||'[]');if(!l.some(x=>x.batch===p.batch)){l.push(p);mem.set('pend',JSON.stringify(l.slice(-20)))}
   const r=await call('submit',p);mem.set('pend',JSON.stringify(JSON.parse(mem.get('pend')||'[]').filter(x=>x.batch!==p.batch)));return r}
-function pack(r,all){const out=[];r.a.forEach((a,i)=>{if((a.c||all)&&!a.sent){out.push({q:r.qs[i].id,c:a.c,s:Math.round(a.s)});a.sent=1}});return {code:S.me.code,kind:r.kind,up:r.up?1:0,batch:uid(),answers:out}}
+function pack(r,all){const out=[];r.a.forEach((a,i)=>{if((a.c||all)&&!a.sent){out.push({q:r.qs[i].id,c:a.c&&r.qs[i].pm?r.qs[i].pm[a.c-1]+1:a.c,s:Math.round(a.s)});a.sent=1}});return {code:S.me.code,kind:r.kind,up:r.up?1:0,batch:uid(),answers:out}}
 function flush(){const p=pack(S.run);if(p.answers.length)return S.run.job=send(p).then(x=>S.me=x.me,()=>{})}
 async function finish(payload){
   const r=S.run;if(!r||r.busy)return;r.busy=1;clearInterval(clock);if(!payload)leave();
   wait(TT('نحسب نتيجتك…','Calculating your result…'));const mock=r.kind==='mock';r.pay=payload||pack(r,mock);
   try{if(r.job)await r.job;
-    if(r.pay.answers.length){const x=await send(r.pay);S.me=x.me;if(mock)r.qs.forEach(q=>{const z=x.results[q.id];if(z){q.answer=z.answer;q.explain=z.explain}})}else S.me=await call('me',{code:S.me.code})}
+    if(r.pay.answers.length){const x=await send(r.pay);S.me=x.me;if(mock)r.qs.forEach(q=>{const z=x.results[q.id];if(z){q.answer=q.pm?q.pm.indexOf(z.answer-1)+1:z.answer;q.explain=z.explain}})}else S.me=await call('me',{code:S.me.code})}
   catch(e){r.busy=0;show(head()+`<div class="band grid"><h2>${TT('لم تصل إجاباتك بعد','Your answers have not been sent yet')}</h2><p>${h(e.message)} ${TT('إجاباتك محفوظة هنا.','Your answers are saved here.')}</p><div><button class="b p" data-go="resend">${TT('أعد الإرسال','Send again')}</button></div></div>`);return}
   result();
 }
