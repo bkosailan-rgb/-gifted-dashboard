@@ -147,7 +147,7 @@ async function start(kind,axis,up){
     /* تُجهّز الصور والمعادلات قبل أول سؤال حتى يكون الانتقال فورياً */
     const ready=r.qs.filter(q=>q.img).map(q=>{const i=new Image();i.src=q.img;q.pic=i;return i.decode().catch(()=>{})});if(r.qs.some(q=>/\$/.test(q.text+q.opts.join()+(q.explain||''))))ready.push(katexLoad());
     await Promise.race([Promise.all(ready),new Promise(k=>setTimeout(k,2500))]);
-    S.run.t0=Date.now();S.run.end=r.seconds?Date.now()+r.seconds*1000:0;quiz()}
+    S.run.t0=Date.now();S.run.end=r.seconds?Date.now()+r.seconds*1000:0;quiz();if(r.kind==='practice'&&r.fresh===0)toast(TT('أنهيت الأسئلة الجديدة هنا، وهذه أسئلة أجبت عنها صحيحاً من قبل.','You have finished the new questions here. These are ones you answered correctly before.'))}
   catch(e){home();toast(e.message)}
 }
 function tick(){const r=S.run,e=$('#clock');if(!r||!e)return;const s=Math.max(0,Math.ceil((r.end-Date.now())/1000));e.textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');if(s<60)e.style.color='var(--bad)';if(!s){toast(TT('انتهى الوقت','Time is up'));finish()}}
