@@ -111,7 +111,7 @@ const wait=m=>show(head()+`<div class="band"><p class="mute">${m||'جارٍ ال
 /* معادلات LaTeX بين علامتي $ */
 let kx;function katexLoad(){return kx||(kx=new Promise(ok=>{const b='https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/';const l=document.createElement('link');l.rel='stylesheet';l.href=b+'katex.min.css';document.head.append(l);const s=document.createElement('script');s.src=b+'katex.min.js';s.onload=ok;s.onerror=ok;document.head.append(s)}))}
 /* العمليات الحسابية تُعرض من اليسار إلى اليمين */
-const EQ=/\(?(?:\d[\d.²]*|[▲●])\)?(?:\s[+−×÷=◆]\s\(?(?:\d[\d.²]*|[▲●])\)?)+/g;
+const EQ=/\(?(?:\d[\d.:²]*|[▲●■★□])\)?(?:\s[+−×÷=◆★#-]\s\(?(?:\d[\d.:²]*|[▲●■★□])\)?)+/g;
 const tx=s=>h(s).replace(EQ,m=>`<bdi dir="ltr"${m.length<15?' class="k"':''}>${m}</bdi>`).replace(/\$([^$\n]+)\$/g,(m,x)=>`<span class="tex" dir="ltr">${x}</span>`);
 async function math(root){const l=[...root.querySelectorAll('.tex')];if(!l.length)return;await katexLoad();if(window.katex)l.forEach(e=>{if(e.dataset.k)return;const t=e.textContent;e.dataset.k=1;katex.render(t,e,{throwOnError:false})})}
 function ask(title,text,yes,fn,danger){dlg.dir=EN()?'ltr':'rtl';dlg.innerHTML=`<h2>${h(title)}</h2><p style="margin:10px 0 18px">${h(text)}</p><div class="row"><button class="b p" id="dy">${h(yes)}</button><button class="b" id="dn">${TT('رجوع','Back')}</button></div>`;dlg.showModal();$('#dn').onclick=()=>dlg.close();$('#dy').onclick=()=>{dlg.close();fn()}}
