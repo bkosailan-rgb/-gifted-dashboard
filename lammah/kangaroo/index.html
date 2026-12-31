@@ -89,9 +89,8 @@ ${me?'':'<p style="margin-top:8px"><b>لم تسجّل الدخول.</b> يُحف
 </div>
 ${s.ms.length?`<div class="card"><h2>نتائجك في الاختبار المحاكي</h2><div class="bars" style="margin-top:12px">${s.ms.slice(-5).reverse().map(m=>`<div class="bar"><span class="num">${new Date(m.at).toLocaleDateString('ar-SA-u-ca-gregory-nu-latn',{day:'numeric',month:'short'})}</span><i><s style="width:${m.sc/1.2}%"></s></i><b class="num">${m.sc} / 120</b></div>`).join('')}</div></div>`:''}
 <div class="card"><h2>مصادر الاستعداد</h2>
-<div class="res" style="margin-top:12px"><a href="${OFFICIAL}" target="_blank" rel="noopener"><b>النماذج الرسمية للمسابقة</b><span>أوراق السنوات السابقة وحلولها ومفاتيح إجاباتها من الموقع الرسمي لمسابقة الكانجارو في المملكة.</span></a>
-<a href="https://www.kangarooksa.org/Pages/Schedule.aspx" target="_blank" rel="noopener"><b>مواعيد المسابقة</b><span>الجدول الرسمي على موقع المسابقة.</span></a></div>
-<h3 style="margin-top:18px;margin-bottom:4px">مكتبة الاستعداد: ${LV[l][0]}</h3><div class="bagl"><a href="${DF+b[0]}" target="_blank" rel="noopener">إثراءات</a><a href="${DF+b[1]}" target="_blank" rel="noopener">فيديوهات</a><a href="${DF+b[2]}" target="_blank" rel="noopener">دورات</a></div></div>
+<div class="res" style="margin-top:12px"><a href="${OFFICIAL}" target="_blank" rel="noopener"><b>النماذج الرسمية للمسابقة</b><span>أوراق السنوات السابقة وحلولها ومفاتيح إجاباتها من الموقع الرسمي لمسابقة الكانجارو في المملكة.</span></a></div>
+<h3 style="margin-top:18px;margin-bottom:4px">مكتبة الاستعداد</h3><div class="bagl"><a href="${DF+b[0]}" target="_blank" rel="noopener">إثراءات</a><a href="${DF+b[1]}" target="_blank" rel="noopener">فيديوهات</a><a href="${DF+b[2]}" target="_blank" rel="noopener">دورات</a></div></div>
 </section></main><p class="foot">أسئلة التدريب أصلية من إعداد منصة لمّاح على أسلوب المسابقة، وليست من أوراقها الرسمية. للأوراق الرسمية استخدم الروابط أعلاه.</p>`);
 }
 function pick(qs,n,tier){
