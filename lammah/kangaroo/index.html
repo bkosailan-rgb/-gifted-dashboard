@@ -77,7 +77,7 @@ async function home(){
   const l=ST.lv||1;try{await getBank(l)}catch(e){toast(e.message)}
   const s=stats(l),b=BAG[l];
   show(`<header>${logo}<a class="b s" href="../">العودة إلى لمّاح</a></header>
-<main><section class="band sky"><h1>كانجارو ${me?'· <bdi>'+h(me.name)+'</bdi>':''}</h1>
+<main><section class="band sky"><div class="row" style="flex-wrap:nowrap;gap:18px"><img src="logo.png" width="104" height="113" alt="شعار مسابقة كانجارو موهبة" style="background:#fff;border-radius:16px;padding:6px;flex:none"><h1>كانجارو ${me?'· <bdi>'+h(me.name)+'</bdi>':''}</h1></div>
 <p style="margin-top:6px">تدرّب على أسلوب مسابقة الكانجارو للرياضيات. الأسئلة أصلية من إعداد لمّاح على نمط المسابقة، وتظهر بالعربية والإنجليزية معاً كما في أوراقها.</p>
 ${me?'':'<p style="margin-top:8px"><b>لم تسجّل الدخول.</b> يُحفظ تقدمك على هذا الجهاز فقط. <a href="../">ادخل إلى لمّاح</a> ثم ارجع إلى هنا ليرتبط التقدم برمزك.</p>'}
 <div class="lv" role="group" aria-label="المستوى">${[1,2,3,4,5].map(k=>`<button data-lv="${k}" aria-pressed="${k===l}">${LV[k][0]}</button>`).join('')}</div></section>
