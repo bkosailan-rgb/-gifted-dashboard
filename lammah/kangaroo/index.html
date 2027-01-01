@@ -3,48 +3,68 @@
 <head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>كانجارو | منصة لمّاح</title>
-<meta name="description" content="تدريب على أسلوب مسابقة الكانجارو للرياضيات: أسئلة أصلية بالعربية والإنجليزية لخمسة مستويات، واختبار محاكٍ بثلاثين سؤالاً.">
-<link rel="icon" href="../icon.png">
+<meta name="description" content="تدريب على أسلوب مسابقة الكانجارو للرياضيات: رحلة قفزات، وتحدي اليوم، وجيب الكنغر، واختبار بالنظام الرسمي.">
+<link rel="icon" href="roo.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=Tajawal:wght@400;500;700&display=swap">
 <style>
-:root{color-scheme:light dark;--sky:light-dark(#8ed8f5,#12476b);--bg:light-dark(#fff,#0d1b30);--card:light-dark(#fff,#16263f);--soft:light-dark(#eef1f6,#22365a);--ink:light-dark(#13233f,#f2f6ff);--mute:light-dark(#51607a,#b3c0d8);--line:light-dark(#d5dbe6,#33496f);--btn:light-dark(#13233f,#f2f6ff);--btnt:light-dark(#fff,#0d1b30);--flex:light-dark(#e0492b,#f0694d);--sci:light-dark(#2457d6,#5c8dff);--lang:light-dark(#b88300,#c08a00);--math:light-dark(#c2307e,#e0559c);--ok:light-dark(#0b7a43,#5fd69a);--bad:light-dark(#b3261e,#ff9a90);--gold:#f2b70c}
+:root{color-scheme:light dark;
+--bg:light-dark(#fbf5e9,#0e1f14);--card:light-dark(#fff,#16301f);--soft:light-dark(#f4e8cf,#1d3b27);--ink:light-dark(#1d2b1f,#f1f6ee);--mute:light-dark(#5c6a5a,#aebfad);--line:light-dark(#e6d6b5,#2f5139);
+--g:light-dark(#2f8f3e,#62c872);--gd:light-dark(#1f5e2b,#a4e2ab);--och:light-dark(#b95a17,#f0a15c);--rust:light-dark(#9c3424,#ff9a86);
+--btn:light-dark(#1f5e2b,#a4e2ab);--btnt:light-dark(#fff,#0e1f14);--ok:light-dark(#1f7a3a,#6fdc8c);--bad:light-dark(#b3261e,#ff9a90);--gold:#e8a71a;
+--p3:var(--g);--p4:var(--och);--p5:var(--rust)}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Tajawal,Tahoma,sans-serif;overflow-x:clip}
-h1,h2,h3,.big{font-family:Cairo,Tajawal,Tahoma,sans-serif;line-height:1.35;margin:0}h1{font-size:clamp(27px,4.6vw,40px);font-weight:800}h2{font-size:21px}h3{font-size:18px}p{margin:0}
-button,select{font:inherit;color:inherit}button{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}button:active:not(:disabled){opacity:.6}:focus-visible{outline:3px solid var(--math);outline-offset:2px}
+h1,h2,h3,.big{font-family:Cairo,Tajawal,Tahoma,sans-serif;line-height:1.35;margin:0}h1{font-size:clamp(27px,4.8vw,42px);font-weight:800}h2{font-size:21px;font-weight:800}h3{font-size:18px}p{margin:0}
+button,select,input{font:inherit;color:inherit}button{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}button:active:not(:disabled){opacity:.6}:focus-visible{outline:3px solid var(--och);outline-offset:2px}
 a{color:inherit}
-.b{min-height:46px;padding:8px 20px;border-radius:12px;border:2px solid var(--ink);background:transparent;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}.b.p{background:var(--btn);color:var(--btnt);border-color:var(--btn)}.b.s{min-height:44px;padding:6px 14px;border-width:1px;border-color:var(--line);font-size:15px}.b:disabled{opacity:.45;cursor:default}
-.band{padding:clamp(20px,3.4vw,44px) max(16px,calc((100vw - 1140px)/2))}.sky{background:var(--sky)}
-header{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding:10px max(16px,calc((100vw - 1140px)/2))}
-header .logo{font:800 24px/1.3 Cairo,Tahoma,sans-serif;display:flex;align-items:center;gap:9px;margin-inline-end:auto;text-decoration:none}
-.eye{width:56px;height:45px;display:block;flex:none;color:transparent}
-.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.mute{color:var(--mute)}.num{font-variant-numeric:tabular-nums}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
-.grid{display:grid;gap:16px}.acts{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}.act{display:flex;flex-direction:column;gap:8px;align-items:start;padding:20px;border-radius:18px;background:var(--soft)}.act p{flex:1}
-.lv{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.lv button{min-height:44px;padding:4px 14px;border-radius:99px;border:1.5px solid var(--ink);background:var(--bg);font-weight:600;font-size:15px}.lv button[aria-pressed=true]{background:var(--btn);color:var(--btnt);border-color:var(--btn)}
-.facts{display:flex;flex-wrap:wrap;gap:14px 40px}.facts .big{font-size:34px;font-weight:800;display:block}
-.tiers{display:flex;gap:8px;flex-wrap:wrap}.tiers label{display:flex;gap:6px;align-items:center;min-height:40px;font-size:15px}.tiers input{width:18px;height:18px;accent-color:var(--sci)}
-.pt{display:inline-block;font-size:14px;font-weight:700;padding:1px 10px;border-radius:99px;color:#fff}.pt3{background:var(--sci)}.pt4{background:var(--lang)}.pt5{background:var(--math)}
-.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}.res a{display:flex;flex-direction:column;gap:2px;padding:14px 16px;border-radius:14px;border:1px solid var(--line);text-decoration:none;background:var(--card)}.res a b{font-family:Cairo,sans-serif}.res a span{font-size:14px;color:var(--mute)}
-.bagl{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.bagl a{font-size:15px;padding:6px 12px;border-radius:99px;background:var(--soft);text-decoration:none;min-height:40px;display:inline-flex;align-items:center}
-.quiz{max-width:780px;margin:auto;padding:16px 16px 0;min-height:100dvh;display:flex;flex-direction:column}
-.top{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}.clk{font:700 18px Cairo,sans-serif}
-.q{font-size:18px;white-space:pre-line;margin-top:12px;font-weight:500}.en{white-space:pre-line;font-size:15px;color:var(--mute);margin-top:6px;border-top:1px dashed var(--line);padding-top:6px}
-.fig{background:#fff;border:1px solid var(--line);border-radius:14px;padding:8px;margin-top:12px;text-align:center}.fig svg{max-width:100%;height:auto;max-height:42vh}
-.opts{display:grid;gap:10px;margin:16px 0}.opt{display:flex;gap:14px;align-items:center;text-align:start;min-height:56px;padding:9px 14px;border:2px solid var(--line);border-radius:14px;background:var(--card);font-size:17px}.opt>b{flex:none;width:44px;height:34px;border-radius:9px;background:var(--soft);display:grid;place-items:center;font-size:15px}.opt small{display:block;color:var(--mute);font-size:14px}.opt.sel{border-color:var(--ink)}.opt.sel>b{background:var(--btn);color:var(--btnt)}.opt.y{border-color:var(--ok)}.opt.y>b{background:var(--ok);color:var(--bg)}.opt.n{border-color:var(--bad)}.opt.n>b{background:var(--bad);color:var(--bg)}.opt:disabled{cursor:default;color:inherit}
-.ex{padding:16px;border-radius:14px;background:var(--soft);white-space:pre-line;margin-bottom:16px}
+input,select{width:100%;min-height:48px;padding:8px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg)}
+label{display:grid;gap:4px;font-weight:600;font-size:15px}
+.b{min-height:46px;padding:8px 20px;border-radius:999px;border:2px solid var(--btn);background:transparent;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;color:var(--ink)}.b.p{background:var(--btn);color:var(--btnt)}.b.s{min-height:44px;padding:6px 14px;border-width:1px;border-color:var(--line);font-size:15px}.b:disabled{opacity:.45;cursor:default}
+.lnk{border:0;background:none;padding:6px 4px;min-height:44px;text-decoration:underline;text-underline-offset:4px;font-weight:600}
+.wrap{padding-inline:max(16px,calc((100vw - 1100px)/2))}
+header{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding-top:10px;padding-bottom:10px}
+header .logo{font:800 20px/1.3 Cairo,sans-serif;display:flex;align-items:center;gap:10px;margin-inline-end:auto;text-decoration:none}header .logo img{width:44px;height:44px;border-radius:50%}
+.hero{position:relative;padding-top:18px;padding-bottom:110px;background:linear-gradient(light-dark(#dff2f7,#143325),light-dark(#f7ead0,#173a26));overflow:hidden}
+.hero .land{position:absolute;inset:auto 0 0 0;width:100%;height:120px;pointer-events:none}
+.hero>*:not(.land){position:relative}
+.lv{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.lv button{min-height:44px;padding:4px 14px;border-radius:99px;border:1.5px solid var(--gd);background:var(--card);font-weight:700;font-size:15px}.lv button[aria-pressed=true]{background:var(--btn);color:var(--btnt);border-color:var(--btn)}
+.grid{display:grid;gap:16px}.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px}
+.card h2{display:flex;gap:10px;align-items:center}.card h2 .ic{width:34px;height:34px;flex:none}
+.mute{color:var(--mute)}.num{font-variant-numeric:tabular-nums}
+.facts{display:flex;flex-wrap:wrap;gap:12px 34px;margin:10px 0}.facts .big{font-size:30px;font-weight:800;display:block;line-height:1.2}
+.journey{margin-top:-96px;position:relative;z-index:1}.journey svg{width:100%;height:auto;display:block}
+.st{cursor:pointer}.st:focus-visible{outline:none}.st:focus-visible circle.base{stroke:var(--och);stroke-width:6}
+.pt{display:inline-block;font-size:14px;font-weight:700;padding:1px 10px;border-radius:99px;color:#fff}.pt3{background:var(--p3)}.pt4{background:var(--p4)}.pt5{background:var(--p5)}
+.bars{display:grid;gap:10px}.bar{display:grid;grid-template-columns:8.5em 1fr 3.6em;gap:10px;align-items:center;text-align:start;border:0;background:none;padding:4px 0;min-height:44px;border-radius:10px}.bar i{height:12px;border-radius:9px;background:var(--soft);overflow:hidden;display:block}.bar i s{display:block;height:100%;background:var(--g)}
+button.bar:hover{background:var(--soft)}
+.streak{display:flex;gap:6px;margin:8px 0 12px}.streak i{width:26px;height:26px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:700}.streak i.on{background:var(--och);color:#fff}
+.lb{display:grid;gap:6px;margin:10px 0 0;padding:0;list-style:none}.lb li{display:grid;grid-template-columns:2em 1fr auto;gap:8px;align-items:center;padding:8px 12px;border-radius:12px;background:var(--soft)}.lb li.me{outline:2px solid var(--g)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px}
+.err{color:var(--bad);font-weight:600}
+.quiz{max-width:800px;margin:auto;padding:14px 16px 0;min-height:100dvh;display:flex;flex-direction:column}
+.top{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}.clk{font:800 19px Cairo,sans-serif}
+.hop{height:10px;border-radius:9px;background:var(--soft);overflow:hidden;margin-top:10px}.hop b{display:block;height:100%;background:linear-gradient(90deg,var(--g),var(--och));transition:width .4s}
+.q{font-size:18px;white-space:pre-line;margin-top:14px;font-weight:500}.en{white-space:pre-line;font-size:15px;color:var(--mute);margin-top:6px;border-top:1px dashed var(--line);padding-top:6px}
+.fig{background:#fff;border:1px solid var(--line);border-radius:16px;padding:8px;margin-top:12px;text-align:center}.fig svg{max-width:100%;height:auto;max-height:42vh}
+.opts{display:grid;gap:10px;margin:16px 0}.opt{display:flex;gap:14px;align-items:center;text-align:start;min-height:56px;padding:9px 14px;border:2px solid var(--line);border-radius:16px;background:var(--card);font-size:17px}.opt>b{flex:none;width:46px;height:34px;border-radius:10px;background:var(--soft);display:grid;place-items:center;font-size:15px}.opt small{display:block;color:var(--mute);font-size:14px}.opt.sel{border-color:var(--ink)}.opt.sel>b{background:var(--btn);color:var(--btnt)}.opt.y{border-color:var(--ok)}.opt.y>b{background:var(--ok);color:var(--bg)}.opt.n{border-color:var(--bad)}.opt.n>b{background:var(--bad);color:var(--bg)}.opt:disabled{cursor:default;color:inherit}
+.ex{padding:16px;border-radius:16px;background:var(--soft);white-space:pre-line;margin-bottom:16px}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .nav{position:sticky;bottom:0;margin-top:auto;display:flex;gap:10px;background:var(--bg);border-top:1px solid var(--line);padding:10px 0 calc(10px + env(safe-area-inset-bottom,0px))}.nav .b{min-height:52px}.nav .grow{flex:1}
-.steps{display:flex;flex-wrap:wrap;gap:5px;margin:12px 0}.steps button{width:32px;height:32px;padding:0;border:0;border-radius:8px;background:var(--soft);font-size:13px}.steps .cur{outline:3px solid var(--ink)}.steps .did{background:var(--btn);color:var(--btnt)}.steps .y{background:var(--ok);color:var(--bg)}.steps .n{background:var(--bad);color:var(--bg)}
-.bars{display:grid;gap:10px}.bar{display:grid;grid-template-columns:9em 1fr 4.5em;gap:10px;align-items:center}.bar i{height:12px;border-radius:9px;background:var(--soft);overflow:hidden;display:block}.bar i s{display:block;height:100%;background:var(--sci)}
-dialog{border:0;border-radius:18px;padding:22px;max-width:min(92vw,460px);background:var(--card);color:var(--ink)}dialog::backdrop{background:#0008}
-#toast{position:fixed;inset-inline:0;bottom:84px;text-align:center;pointer-events:none}#toast span{display:inline-block;background:var(--btn);color:var(--btnt);padding:8px 16px;border-radius:12px}
-.foot{font-size:14px;color:var(--mute);padding:24px max(16px,calc((100vw - 1140px)/2)) 40px}
+.steps{display:flex;flex-wrap:wrap;gap:5px;margin:12px 0}.steps button{width:32px;height:32px;padding:0;border:0;border-radius:8px;background:var(--soft);font-size:13px}.steps .cur{outline:3px solid var(--ink)}.steps .did{background:var(--btn);color:var(--btnt)}.steps .y{background:var(--ok);color:var(--bg)}.steps .n{background:var(--bad);color:var(--bg)}.steps .k{background:var(--soft);color:var(--mute)}
+dialog{border:0;border-radius:20px;padding:22px;max-width:min(92vw,460px);background:var(--card);color:var(--ink)}dialog::backdrop{background:#0008}
+#toast{position:fixed;inset-inline:0;bottom:90px;text-align:center;pointer-events:none;z-index:9}#toast span{display:inline-block;background:var(--btn);color:var(--btnt);padding:9px 18px;border-radius:14px;max-width:90vw}
+.code{font:800 34px/1.2 Cairo,monospace;letter-spacing:4px;direction:ltr;display:inline-block;padding:6px 16px;border-radius:12px;background:var(--soft)}
+.foot{font-size:14px;color:var(--mute);padding-top:24px;padding-bottom:40px}
+.cert{max-width:900px;margin:20px auto;background:#fff;color:#1d2b1f;border:10px solid #2f8f3e;outline:3px solid #e8a71a;outline-offset:-22px;border-radius:8px;padding:48px 40px;text-align:center;position:relative}
+.cert h1{font-size:40px;color:#1f5e2b}.cert .nm{font:800 38px Cairo,sans-serif;margin:14px 0;color:#1d2b1f}.cert .medal{width:96px;height:96px;margin:10px auto}
+@media print{body{background:#fff}.noprint{display:none!important}.cert{margin:0;border-width:8px;box-shadow:none}@page{size:A4 landscape;margin:10mm}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="eye" viewBox="-110 -94 220 176"><path class="hl" d="M-100 0A106 106 0 0 1 100 0A106 106 0 0 1 -100 0Z" stroke-width="14" stroke-linejoin="round"/><path d="M-100 0A106 106 0 0 1 100 0A106 106 0 0 1 -100 0Z" fill="#e0492b" stroke="#e0492b" stroke-width="5" stroke-linejoin="round"/><path d="M-84 4A96 96 0 0 1 84 4A88 88 0 0 1 -84 4Z" fill="#fff"/><g transform="translate(5 5)"><circle r="36" fill="none" stroke="#2457d6" stroke-width="15"/><g transform="scale(2.100)" fill="#c2307e"><path d="M0 -10L9 -5L0 0L-9 -5Z" opacity="0.55"/><path d="M-9 -3.8L-.6 .9V10L-9 5Z" opacity="1"/><path d="M9 -3.8L.6 .9V10L9 5Z" opacity="0.78"/></g></g><path d="M86 -92L104 -70L86 -48L68 -70Z" fill="#f2b70c"/></symbol></svg>
 <div id="app" aria-live="polite"></div><div id="toast" role="status"></div><dialog id="dlg"></dialog>
 <script>
 const $=s=>document.querySelector(s),app=$('#app'),dlg=$('#dlg');
@@ -52,112 +72,214 @@ const API='https://script.google.com/macros/s/AKfycbwoaLmWrQCFJMQLwlxDRjG0N8RQr6
 const mem={get(k){try{return localStorage.getItem('lam_'+k)}catch(e){return null}},set(k,v){try{v==null?localStorage.removeItem('lam_'+k):localStorage.setItem('lam_'+k,v)}catch(e){}}};
 const h=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const tx=s=>h(s).replace(/&lt;(\/?)sup&gt;/g,'<$1sup>');
-const LV={1:['الثالث والرابع الابتدائي','Grades 3–4'],2:['الخامس والسادس الابتدائي','Grades 5–6'],3:['الأول والثاني المتوسط','Grades 7–8'],4:['الثالث المتوسط والأول الثانوي','Grades 9–10'],5:['الثاني والثالث الثانوي','Grades 11–12']};
+const LV={1:['الثالث والرابع','Grades 3–4'],2:['الخامس والسادس','Grades 5–6'],3:['الأول والثاني المتوسط','Grades 7–8'],4:['الثالث المتوسط والأول الثانوي','Grades 9–10'],5:['الثاني والثالث الثانوي','Grades 11–12']};
+const G={3:'الثالث الابتدائي',4:'الرابع الابتدائي',5:'الخامس الابتدائي',6:'السادس الابتدائي',7:'الأول المتوسط',8:'الثاني المتوسط',9:'الثالث المتوسط',10:'الأول الثانوي'};
+const GOVS=['المدينة المنورة','ينبع','العلا','المهد','الحناكية','بدر','خيبر','العيص','وادي الفرع','خارج منطقة المدينة المنورة'];
+const SK={pat:'الأنماط والمتتاليات',spa:'التصور المكاني',log:'المنطق والاستدلال',cnt:'العدّ والاحتمالات',geo:'الهندسة والقياس',num:'الحساب والأعداد'};
 const AR=['أ','ب','ج','د','هـ'],EN=['A','B','C','D','E'];
 const OFFICIAL='https://www.kangarooksa.org/about-competition/question-models/';
-const DF='https://drive.google.com/drive/folders/',YT='https://www.youtube.com/@user-cl5tb2qc5x/videos';
-const BAG={1:['1UKkoWpMAKXG71quDNGijEznotAgT-5zZ','17rMK_6-R-zuOlnal0tMqeFnQ16TiRaqr','11WztbyULLjNmCtgH95VXQyhst3wKnKcy','1Z9AqXk4_APOLxf5hNiNvodc5VNtM21Q8'],
- 2:['17Otbzm3Fy43VimPzsgQ0u4eCzrn2Tt_D','1oLNXAgj92i4dUZ7lPbP8TJRcjY7mLOCI','11WztbyULLjNmCtgH95VXQyhst3wKnKcy','1FSZFPrmkSAa8mtkmSWfUkaejLvth-ZuD'],
- 3:['1k8HVt9mYwdOyeUYuB_dGh2NMnPFIWlei','1_MzguIj9igJbl8pvajPGvw6rfnMuWpt4','1qIfRRVeku7mmFX1q6cb-A28h2Jg6yk7S','1pKZT9_HZkNTn57x01W5k2xSjMSp294rc'],
- 4:['1YARJhzsBaLyrcN06RUhS7TfWDLk544kD','1GMoS4RuGihgxB5Tr8vC4ArNAUhHQu1J5','1f3cLpcp7dujAb2KXg7iscdJL1Ef9wO3Q','1-augBSyUcfSbdEZXSmvUKQEcMc2r5vk0'],
- 5:['1QeIekRbIgEt1-PiLBMZR8XiM0ZQuMKLP','1BVaWxUaroVtDRm9jRYuRPpKQN5LJAFPG','1n0PXDo_dkFP8CbcqB9MQ6vcsc5ZkLnRR','1Tw1UNuglt_KfVd_MwOkv7j5liRBRawTT']};
-const MOCK={n:30,min:75};
-let me=null,ST=null,BANK={},run=null,clock,toastT;
-const key=()=>'kang_'+(me?me.code:'guest');
-function load(){try{ST=JSON.parse(mem.get(key())||'null')}catch(e){}ST=ST||{lv:0,s:{},m:[],en:1}}
-function save(){mem.set(key(),JSON.stringify(ST))}
+const DF='https://drive.google.com/drive/folders/';
+const BAG={1:['1UKkoWpMAKXG71quDNGijEznotAgT-5zZ','17rMK_6-R-zuOlnal0tMqeFnQ16TiRaqr','11WztbyULLjNmCtgH95VXQyhst3wKnKcy'],2:['17Otbzm3Fy43VimPzsgQ0u4eCzrn2Tt_D','1oLNXAgj92i4dUZ7lPbP8TJRcjY7mLOCI','11WztbyULLjNmCtgH95VXQyhst3wKnKcy'],3:['1k8HVt9mYwdOyeUYuB_dGh2NMnPFIWlei','1_MzguIj9igJbl8pvajPGvw6rfnMuWpt4','1qIfRRVeku7mmFX1q6cb-A28h2Jg6yk7S'],4:['1YARJhzsBaLyrcN06RUhS7TfWDLk544kD','1GMoS4RuGihgxB5Tr8vC4ArNAUhHQu1J5','1f3cLpcp7dujAb2KXg7iscdJL1Ef9wO3Q'],5:['1QeIekRbIgEt1-PiLBMZR8XiM0ZQuMKLP','1BVaWxUaroVtDRm9jRYuRPpKQN5LJAFPG','1n0PXDo_dkFP8CbcqB9MQ6vcsc5ZkLnRR']};
+const MOCK={n:30,min:75},DAY=864e5,BOX=[1,3,7];
+const MEDAL=[[120,'ذهبية','#e8a71a'],[100,'فضية','#9aa4ad'],[80,'برونزية','#b8733a']];
+let me=null,ST=null,BANK={},run=null,clock,toastT,hello={open:true},board=null;
+
+/* ---------- أدوات ---------- */
+const today=()=>new Date(Date.now()+3*36e5).toISOString().slice(0,10);
+const dayAdd=(d,n)=>new Date(Date.parse(d)+n*DAY).toISOString().slice(0,10);
 function toast(m){$('#toast').innerHTML=m?'<span>'+h(m)+'</span>':'';clearTimeout(toastT);toastT=setTimeout(()=>$('#toast').innerHTML='',3800)}
-const lvOf=g=>g<=4?1:g<=6?2:g<=8?3:g<=10?4:5;
-async function getBank(l){if(!BANK[l]){const r=await fetch('k'+l+'.json',{cache:'no-cache'});if(!r.ok)throw new Error('تعذر تحميل الأسئلة. تحقق من الإنترنت.');BANK[l]=await r.json()}return BANK[l]}
 function call(name,x){return fetch(API,{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',body:JSON.stringify({name,arg:JSON.stringify(x)})}).then(r=>r.text()).then(t=>{const r=JSON.parse(t);if(r.err!==undefined)throw new Error(r.err);return r.ok})}
-const logo='<a class="logo" href="../"><svg class="eye" aria-hidden="true"><use href="#eye"/></svg>لمّاح</a>';
-function show(x){clearInterval(clock);app.innerHTML=x;scrollTo(0,0)}
-function stats(l){const qs=BANK[l]||[];let a=0,ok=0;for(const q of qs){const f=ST.s[q.id]|0;if(f&1){a++;if(f&2)ok++}}const ms=ST.m.filter(m=>m.lv===l);return{a,ok,n:qs.length,best:ms.length?Math.max(...ms.map(m=>m.sc)):null,ms}}
+async function getBank(l){if(!BANK[l]){const r=await fetch('k'+l+'.json',{cache:'no-cache'});if(!r.ok)throw new Error('تعذر تحميل الأسئلة. تحقق من الإنترنت.');BANK[l]=await r.json();BANK[l].forEach(q=>q.lv=l)}return BANK[l]}
+const byId=id=>{const l=+id[1];return (BANK[l]||[]).find(q=>q.id===id)};
+const lvOf=g=>g<=4?1:g<=6?2:g<=8?3:g<=10?4:5;
+const sh=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
+function show(x){clearInterval(clock);app.innerHTML=x;for(const el of app.querySelectorAll('svg [fill],svg [stroke]'))for(const a of ['fill','stroke']){const v=el.getAttribute(a);if(v&&/var\(|light-dark\(/.test(v)){el.style[a]=v;el.removeAttribute(a)}}scrollTo(0,0)}
+
+/* ---------- الحالة ---------- */
+const key=()=>'kang2_'+me.code;
+function load(){
+  try{ST=JSON.parse(mem.get(key())||'null')}catch(e){ST=null}
+  if(!ST){ST={v:2,lv:0,q:{},pouch:{},daily:{},streak:{n:0,last:''},mocks:[],en:1,pend:[],upd:0};
+    try{const o=JSON.parse(mem.get('kang_'+me.code)||'null');if(o){for(const id in o.s||{}){const f=o.s[id];ST.q[id]={n:1,r:f&4?1:0,f:f&2?1:0}}ST.mocks=(o.m||[]).map(m=>({at:m.at,lv:m.lv,off:null,right:null,sc:m.sc}));ST.lv=o.lv||0}}catch(e){}}
+}
+function save(){ST.upd=Date.now();mem.set(key(),JSON.stringify(ST))}
+const qs_=l=>BANK[l]||[];
+function hops(l){return qs_(l).reduce((a,q)=>a+((ST.q[q.id]||{}).r>0?q.pt:0),0)}
+function stations(l){const qs=qs_(l),T={3:[],4:[],5:[]};qs.forEach(q=>T[q.pt].push(q));return Array.from({length:10},(_,k)=>[...T[3].slice(k*5,k*5+5),...T[4].slice(k*5,k*5+5),...T[5].slice(k*5,k*5+5)])}
+function stState(l){const S=stations(l);let open=true;return S.map((qs,k)=>{const c=qs.filter(q=>(ST.q[q.id]||{}).r>0).length;const o={k,qs,c,open};open=open&&c>=8;return o})}
+function record(q,ok,c,kind,sec){
+  const s=ST.q[q.id]||(ST.q[q.id]={n:0,r:0});if(!s.n)s.f=ok?1:0;s.n++;if(ok)s.r++;s.t=Date.now();
+  const p=ST.pouch[q.id];
+  if(!ok){if(p){p.box=0;p.due=Date.now()+DAY}else ST.pouch[q.id]={box:0,due:Date.now()+DAY,auto:1}}
+  else if(p&&(kind==='pouch'||p.due<=Date.now())){p.box++;if(p.box>=BOX.length&&!p.saved)delete ST.pouch[q.id];else p.due=Date.now()+BOX[Math.min(p.box,BOX.length-1)]*DAY}
+  ST.pend.push({q:q.id,lv:q.lv,pt:q.pt,sk:q.sk,c,ok:ok?1:0,s:Math.round(sec||0),k:kind,at:Date.now()});if(ST.pend.length>600)ST.pend=ST.pend.slice(-600);
+  save();
+}
+let syncing=0;
+async function sync(){if(syncing||!me)return;syncing=1;try{const items=ST.pend.slice(0,200);const st=Object.assign({},ST,{pend:undefined});await call('kSync',{code:me.code,items,st:JSON.stringify(st),lv:ST.lv,hops:hops(ST.lv||1)});ST.pend=ST.pend.slice(items.length);mem.set(key(),JSON.stringify(ST))}catch(e){}syncing=0}
+async function restore(){try{const r=await call('kState',{code:me.code});if(r&&r.st){const s=JSON.parse(r.st);if((s.upd||0)>(ST.upd||0)){s.pend=ST.pend||[];ST=s;mem.set(key(),JSON.stringify(ST))}}}catch(e){}}
+
+/* ---------- رسوم ---------- */
+const land=`<svg class="land" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70 C150 40 260 90 420 62 S700 30 860 60 1080 50 1200 66 V120 H0Z" fill="light-dark(#e9d5a8,#1b3a26)"/><path d="M0 92 C200 70 340 108 560 88 S900 74 1200 92 V120 H0Z" fill="light-dark(#dcc08a,#173322)"/></svg>`;
+const icon={
+ hop:'<svg class="ic" viewBox="0 0 34 34" aria-hidden="true"><path d="M4 26c5-14 9-14 13 0M17 26c4-11 8-11 13 0" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 5"/><circle cx="30" cy="26" r="3" fill="currentColor"/></svg>',
+ sun:'<svg class="ic" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="7" fill="var(--och)"/><g stroke="var(--och)" stroke-width="3" stroke-linecap="round"><path d="M17 2v4M17 28v4M2 17h4M28 17h4M6 6l3 3M25 25l3 3M28 6l-3 3M9 25l-3 3"/></g></svg>',
+ pouch:'<svg class="ic" viewBox="0 0 34 34" aria-hidden="true"><path d="M6 10h22l-2 14a8 8 0 0 1-8 7h-2a8 8 0 0 1-8-7Z" fill="var(--och)"/><path d="M9 14c4 3 12 3 16 0" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>',
+ boom:'<svg class="ic" viewBox="0 0 34 34" aria-hidden="true"><path d="M6 8c8 0 14 6 14 14M6 8c2 8 8 14 16 16" fill="none" stroke="var(--rust)" stroke-width="4" stroke-linecap="round"/></svg>',
+ skill:'<svg class="ic" viewBox="0 0 34 34" aria-hidden="true"><path d="M17 4l12 7v12l-12 7-12-7V11Z" fill="none" stroke="var(--g)" stroke-width="3"/><path d="M17 11l6 3.5v7L17 25l-6-3.5v-7Z" fill="var(--g)"/></svg>',
+ cup:'<svg class="ic" viewBox="0 0 34 34" aria-hidden="true"><path d="M10 5h14v7a7 7 0 0 1-14 0Z" fill="var(--gold)"/><path d="M10 8H5c0 5 3 7 6 7M24 8h5c0 5-3 7-6 7M17 19v6M11 29h12" stroke="var(--gold)" stroke-width="3" fill="none" stroke-linecap="round"/></svg>',
+ test:'<svg class="ic" viewBox="0 0 34 34" aria-hidden="true"><rect x="7" y="4" width="20" height="26" rx="3" fill="none" stroke="var(--gd)" stroke-width="3"/><path d="M12 12h10M12 18h10M12 24h6" stroke="var(--gd)" stroke-width="3" stroke-linecap="round"/></svg>'};
+function journeySvg(l){
+  const S=stState(l),W=700,H=430,R=40,xs=[610,480,350,220,90],pts=S.map((s,k)=>k<5?[xs[k],k%2?150:120]:[xs[9-k],(k%2?330:300)]);
+  let d=`M${pts[0][0]} ${pts[0][1]}`;for(let k=1;k<pts.length;k++){const [x0,y0]=pts[k-1],[x1,y1]=pts[k];d+=k===5?` C${x0-90} ${y0} ${x1-90} ${y1} ${x1} ${y1}`:` Q${(x0+x1)/2} ${Math.min(y0,y1)-75} ${x1} ${y1}`}
+  const cur=S.find(s=>s.open&&s.c<15)||S[9];
+  const lock=(x,y)=>`<g transform="translate(${x-11} ${y-14})"><rect x="0" y="11" width="22" height="17" rx="4" fill="light-dark(#9d9280,#6f8a77)"/><path d="M5 11V8a6 6 0 0 1 12 0v3" fill="none" stroke="light-dark(#9d9280,#6f8a77)" stroke-width="3.5"/></g>`;
+  let g=`<path d="${d}" fill="none" stroke="var(--och)" stroke-width="5" stroke-dasharray="2 14" stroke-linecap="round" opacity=".85"/>`;
+  S.forEach((s,k)=>{const [x,y]=pts[k],L=2*Math.PI*(R+8),frac=s.c/15,done=s.c>=15;
+    g+=`<g class="st" tabindex="0" role="button" data-st="${k}" aria-label="المحطة ${k+1}: ${s.open?s.c+' من 15 صحيحة':'مقفلة، تُفتح بعد 8 إجابات صحيحة في المحطة السابقة'}">
+    <circle class="base" cx="${x}" cy="${y}" r="${R}" fill="${done?'var(--g)':s.open?'var(--card)':'light-dark(#ece3cf,#263f2e)'}" stroke="${s.open?'var(--gd)':'light-dark(#cfc3a8,#3c5a45)'}" stroke-width="3.5"/>
+    ${s.open&&!done&&s.c?`<circle cx="${x}" cy="${y}" r="${R+8}" fill="none" stroke="var(--g)" stroke-width="7" stroke-dasharray="${L*frac} ${L}" transform="rotate(-90 ${x} ${y})" stroke-linecap="round"/>`:''}
+    ${s.open?`<text x="${x}" y="${y+12}" text-anchor="middle" font-family="Cairo,sans-serif" font-weight="800" font-size="34" fill="${done?'#fff':'var(--ink)'}">${k+1}</text>`:lock(x,y)}</g>`});
+  const [cx,cy]=pts[cur.k];g+=`<image href="roo.png" x="${cx-34}" y="${cy-R-74}" width="68" height="68"><title>أنت هنا</title></image>`;
+  g+=`<text x="${pts[9][0]}" y="${pts[9][1]+R+34}" text-anchor="middle" font-family="Cairo,sans-serif" font-weight="800" font-size="22" fill="var(--och)">خط النهاية</text>`;
+  return `<svg viewBox="0 0 ${W} ${H}" role="group" aria-label="رحلة القفزات، 10 محطات">${g}</svg>`}
+
+/* ---------- الدخول ---------- */
+const logo=`<a class="logo" href="../"><img src="roo.png" alt="" width="44" height="44">كانجارو · لمّاح</a>`;
+function gate(msg=''){
+  show(`<header class="wrap">${logo}<a class="b s" href="../">الرئيسية</a></header>
+<main><section class="hero wrap"><div style="display:flex;gap:20px;align-items:center;flex-wrap:wrap"><img src="logo.png" width="130" height="141" alt="شعار مسابقة كانجارو موهبة" style="background:#fff;border-radius:22px;padding:8px"><div style="flex:1 1 280px"><h1>تدرّب على مسابقة كانجارو</h1><p style="margin-top:8px;max-width:40em">اقفز بين محطات الرحلة، وحلّ تحدي اليوم، وأعد ما أخطأت فيه من جيب الكنغر، ثم جرّب اختباراً بنظام المسابقة الرسمي.</p></div></div>${land}</section>
+<section class="wrap" style="padding-top:20px"><p class="err" role="alert">${h(msg)}</p><div class="two">
+<form class="card grid" data-f="enter"><h2>لديّ رمز لمّاح</h2><label>رمز الطالب<input id="code" autocomplete="off" autocapitalize="characters" maxlength="6" dir="ltr" required></label><button class="b p">دخول</button></form>
+${hello.open?`<form class="card grid" data-f="reg"><h2>أول مرة هنا</h2><label>الاسم الأول<input id="name" maxlength="40" autocomplete="given-name" required></label><label>الصف الدراسي<select id="grade" required><option value="">اختر صفك</option>${Object.entries(G).map(([k,t])=>`<option value="${k}">${t}</option>`).join('')}</select></label><label>المحافظة (اختياري)<select id="gov"><option value="">أفضّل عدم التحديد</option>${GOVS.map(g=>`<option>${g}</option>`).join('')}</select></label><button class="b p">ابدأ وأعطني رمزي</button><p class="mute" style="font-size:14px">الرمز نفسه يفتح لك قسم تدريبات مقياس موهبة أيضاً.</p></form>`:`<div class="card"><h2>أول مرة هنا</h2><p style="margin-top:8px">التسجيل مغلق. اطلب رمزك من معلمك.</p></div>`}
+</div></section><p class="foot wrap">أسئلة التدريب أصلية من إعداد منصة لمّاح على أسلوب المسابقة، وليست من أوراقها الرسمية.</p></main>`)}
+
+/* ---------- الرئيسية ---------- */
+function dailyQ(l){const d=ST.daily[l];if(d&&d.date===today())return byId(d.id);const qs=qs_(l);let x=0;for(const c of (today()+me.code))x=(x*31+c.charCodeAt(0))>>>0;for(let i=0;i<qs.length;i++){const q=qs[(x+i)%qs.length];if(!ST.q[q.id]){ST.daily[l]={date:today(),id:q.id};save();return q}}const q=qs[x%qs.length];ST.daily[l]={date:today(),id:q.id};save();return q}
+function streakRow(){const s=ST.streak,t=today(),live=s.last===t||s.last===dayAdd(t,-1);const n=live?s.n:0;return {n,done:s.last===t}}
+function pouchList(){const now=Date.now(),all=Object.entries(ST.pouch);return {all:all.length,due:all.filter(([,p])=>p.due<=now).length,saved:all.filter(([,p])=>p.saved).length}}
+function skills(l){const o={};for(const k in SK)o[k]={n:0,r:0,t:0};for(const q of qs_(l)){const s=ST.q[q.id];o[q.sk].t++;if(s&&s.n){o[q.sk].n++;if(s.f)o[q.sk].r++}}return o}
 async function home(){
   const l=ST.lv||1;try{await getBank(l)}catch(e){toast(e.message)}
-  const s=stats(l),b=BAG[l];
-  show(`<header>${logo}<a class="b s" href="../">العودة إلى لمّاح</a></header>
-<main><section class="band sky"><div class="row" style="flex-wrap:nowrap;gap:18px"><img src="logo.png" width="104" height="113" alt="شعار مسابقة كانجارو موهبة" style="background:#fff;border-radius:16px;padding:6px;flex:none"><h1>كانجارو ${me?'· <bdi>'+h(me.name)+'</bdi>':''}</h1></div>
-<p style="margin-top:6px">تدرّب على أسلوب مسابقة الكانجارو للرياضيات. الأسئلة أصلية من إعداد لمّاح على نمط المسابقة، وتظهر بالعربية والإنجليزية معاً كما في أوراقها.</p>
-
-<div class="lv" role="group" aria-label="المستوى">${[1,2,3,4,5].map(k=>`<button data-lv="${k}" aria-pressed="${k===l}">${LV[k][0]}</button>`).join('')}</div></section>
-<section class="band grid">
-<div class="facts"><div><span class="big num">${s.a}<small style="font-size:18px"> / ${s.n}</small></span><span class="mute">سؤالاً أجبت عنه في هذا المستوى</span></div><div><span class="big num">${s.a?Math.round(100*s.ok/s.a)+'%':'—'}</span><span class="mute">صحيحة من المحاولة الأولى</span></div><div><span class="big num">${s.best==null?'—':s.best+' / 120'}</span><span class="mute">أفضل نتيجة في الاختبار المحاكي</span></div></div>
-<div class="acts">
-<div class="act"><h2>تدريب</h2><p>10 أسئلة، تبدأ بالتي لم ترها، مع الشرح بعد كل إجابة.</p><div class="tiers" role="group" aria-label="فئة الأسئلة">${[['0','الكل'],['3','3 نقاط'],['4','4 نقاط'],['5','5 نقاط']].map(([v,t])=>`<label><input type="radio" name="tier" value="${v}" ${(mem.get('ktier')||'0')===v?'checked':''}> ${t}</label>`).join('')}</div><button class="b p" data-go="practice">ابدأ التدريب</button></div>
-<div class="act"><h2>اختبار محاكٍ</h2><p>30 سؤالاً في ${MOCK.min} دقيقة: عشرة بـ3 نقاط، وعشرة بـ4، وعشرة بـ5. الدرجة الكاملة 120. تظهر الإجابات والشرح بعد الإنهاء.</p><button class="b p" data-go="mock">ابدأ الاختبار</button></div>
+  const hp=hops(l),S=stState(l),cur=S.find(s=>s.open&&s.c<15),dq=dailyQ(l),sr=streakRow(),pl=pouchList(),sk=skills(l);
+  const ms=ST.mocks.filter(m=>m.lv===l&&m.off!=null),best=ms.length?Math.max(...ms.map(m=>m.off)):null;
+  const dd=ST.daily[l]||{};
+  show(`<header class="wrap">${logo}<a class="b s" href="../">الرئيسية</a><span class="num mute">رمزك <b dir="ltr">${h(me.code)}</b></span><button class="b s" data-go="out">خروج</button></header>
+<main><section class="hero wrap"><p class="mute" style="font-weight:700">مسابقة كانجارو · ${h(LV[l][0])}</p><h1>أهلاً <bdi>${h(me.name)}</bdi></h1>
+<div class="facts"><div><span class="big num">${hp}<small style="font-size:17px"> / 600 م</small></span><span class="mute">مسافة قفزاتك في هذا المستوى</span></div><div><span class="big num">${sr.n}</span><span class="mute">أيام متتالية في تحدي اليوم</span></div><div><span class="big num">${best==null?'—':best+' / 150'}</span><span class="mute">أفضل نتيجة في الاختبار الرسمي</span></div></div>
+<div class="lv" role="group" aria-label="المستوى">${[1,2,3,4,5].map(k=>`<button data-lv="${k}" aria-pressed="${k===l}">${LV[k][0]}</button>`).join('')}</div>${land}</section>
+<section class="wrap grid" style="gap:18px;padding-bottom:10px">
+<div class="card journey"><h2>${icon.hop}رحلة القفزات</h2><p class="mute" style="margin-top:4px">10 محطات في كل منها 15 سؤالاً. كل إجابة صحيحة قفزة: 3 نقاط قفزة صغيرة، و5 نقاط قفزة كبيرة. تُفتح المحطة التالية بعد 8 إجابات صحيحة.</p>${journeySvg(l)}<div class="row" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">${cur?`<button class="b p" data-st="${cur.k}">أكمل المحطة ${cur.k+1}</button><span class="mute num">${cur.c} من 15 صحيحة</span>`:'<b>أنهيت الرحلة كاملة في هذا المستوى!</b>'}</div></div>
+<div class="cols">
+<div class="card"><h2>${icon.sun}تحدي اليوم</h2><p class="mute" style="margin-top:4px">مسألة واحدة كل يوم. حافظ على سلسلة أيامك.</p><div class="streak" aria-label="آخر 7 أيام">${Array.from({length:7},(_,i)=>`<i class="${i<Math.min(sr.n,7)?'on':''}">${i+1}</i>`).join('')}</div>${dd.done?`<p><b>${dd.ok?'أحسنت! حللت تحدي اليوم.':'حاولت تحدي اليوم.'}</b> عد غداً لتحدٍّ جديد.</p>`:`<button class="b p" data-go="daily">حلّ تحدي اليوم</button> <span class="pt pt${dq.pt}">${dq.pt} نقاط</span>`}</div>
+<div class="card"><h2>${icon.pouch}جيب الكنغر</h2><p class="mute" style="margin-top:4px">يدخل الجيب كل سؤال أخطأت فيه، وما تحفظه بنفسك. السؤال الخاطئ يعود إليك كالبومرانغ بعد يوم، ثم بعد 3 أيام، ثم بعد أسبوع حتى تتقنه.</p><div class="facts"><div><span class="big num">${pl.all}</span><span class="mute">في الجيب</span></div><div><span class="big num">${pl.due}</span><span class="mute">${icon.boom.replace('class="ic"','class="ic" style="width:20px;height:20px;vertical-align:-4px"')} عادت إليك اليوم</span></div></div><button class="b ${pl.all?'p':''}" data-go="pouch" ${pl.all?'':'disabled'}>تدرّب من الجيب</button></div>
 </div>
-${s.ms.length?`<div class="card"><h2>نتائجك في الاختبار المحاكي</h2><div class="bars" style="margin-top:12px">${s.ms.slice(-5).reverse().map(m=>`<div class="bar"><span class="num">${new Date(m.at).toLocaleDateString('ar-SA-u-ca-gregory-nu-latn',{day:'numeric',month:'short'})}</span><i><s style="width:${m.sc/1.2}%"></s></i><b class="num">${m.sc} / 120</b></div>`).join('')}</div></div>`:''}
-<div class="card"><h2>مصادر الاستعداد</h2>
-<div class="res" style="margin-top:12px"><a href="${OFFICIAL}" target="_blank" rel="noopener"><b>النماذج الرسمية للمسابقة</b><span>أوراق السنوات السابقة وحلولها ومفاتيح إجاباتها من الموقع الرسمي لمسابقة الكانجارو في المملكة.</span></a></div>
-<h3 style="margin-top:18px;margin-bottom:4px">مكتبة الاستعداد</h3><div class="bagl"><a href="${DF+b[0]}" target="_blank" rel="noopener">إثراءات</a><a href="${DF+b[1]}" target="_blank" rel="noopener">فيديوهات</a><a href="${DF+b[2]}" target="_blank" rel="noopener">دورات</a></div></div>
-</section></main><p class="foot">أسئلة التدريب أصلية من إعداد منصة لمّاح على أسلوب المسابقة، وليست من أوراقها الرسمية. للأوراق الرسمية استخدم الروابط أعلاه.</p>`);
+<div class="cols">
+<div class="card"><h2>${icon.skill}مهارات المسابقة</h2><p class="mute" style="margin-top:4px">دقتك في المحاولة الأولى لكل نوع. اضغط مهارة لتتدرب عليها.</p><div class="bars" style="margin-top:10px">${Object.keys(SK).map(k=>{const v=sk[k],p=v.n?Math.round(100*v.r/v.n):null;return `<button class="bar" data-sk="${k}"><span>${SK[k]}</span><i><s style="width:${p||0}%"></s></i><b class="num">${p==null?'—':p+'%'}</b></button>`}).join('')}</div></div>
+<div class="card"><h2>${icon.test}الاختبار بالنظام الرسمي</h2><p style="margin-top:4px">30 سؤالاً في 75 دقيقة. تبدأ بـ30 نقطة، وتكسب درجة السؤال عند الصواب، ويُخصم ربعها عند الخطأ، ولا يُخصم شيء عند الترك. الدرجة الكاملة 150.</p><p class="mute" style="margin:8px 0 12px;font-size:15px">إذا لم تعرف الإجابة فتركها أفضل من التخمين. وتحصل على شهادة إنجاز تدريبية من 80 نقطة فأكثر.</p><button class="b p" data-go="mock">ابدأ الاختبار</button>${ms.length?`<div class="bars" style="margin-top:14px">${ms.slice(-4).reverse().map((m,i)=>`<div class="bar"><span class="num">${new Date(m.at).toLocaleDateString('ar-SA-u-ca-gregory-nu-latn',{day:'numeric',month:'short'})}</span><i><s style="width:${m.off/1.5}%"></s></i><b class="num">${m.off}</b></div>`).join('')}</div>${best>=80?`<button class="lnk" data-go="cert">اعرض شهادتك</button>`:''}`:''}</div>
+</div>
+<div class="card"><h2>${icon.cup}لوحة المتصدرين</h2><p class="mute" style="margin-top:4px">أطول مسافة قفزات في مستوى ${h(LV[l][0])}، بين طلاب صفك، بالاسم الأول فقط.</p><div id="lb"><p class="mute" style="margin-top:10px">جارٍ التحميل…</p></div></div>
+<div class="card"><h2>مصادر الاستعداد</h2><div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px"><a class="b s" href="${OFFICIAL}" target="_blank" rel="noopener">النماذج الرسمية للمسابقة</a>${['إثراءات','فيديوهات','دورات'].map((t,i)=>`<a class="b s" href="${DF+BAG[l][i]}" target="_blank" rel="noopener">${t}</a>`).join('')}</div></div>
+</section><p class="foot wrap">أسئلة التدريب أصلية من إعداد منصة لمّاح على أسلوب المسابقة، وليست من أوراقها الرسمية. للأوراق الرسمية استخدم زر النماذج الرسمية.</p></main>`);
+  loadBoard(l);sync();
 }
-function pick(qs,n,tier){
-  const pool=qs.filter(q=>!tier||q.pt==tier),sh=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
-  const un=sh(pool.filter(q=>!(ST.s[q.id]&1))),wr=sh(pool.filter(q=>(ST.s[q.id]&1)&&!(ST.s[q.id]&4))),rt=sh(pool.filter(q=>ST.s[q.id]&4));
-  return [...un,...wr,...rt].slice(0,n);
-}
-async function start(kind){
-  const l=ST.lv||1,qs=await getBank(l);let list;
-  if(kind==='mock'){list=[3,4,5].flatMap(t=>pick(qs,10,t))}
-  else{const t=+(document.querySelector('[name=tier]:checked')?.value||0);mem.set('ktier',String(t));list=pick(qs,10,t);if(!t)list.sort((a,b)=>a.pt-b.pt);
-    if(list.every(q=>ST.s[q.id]&1))toast('أجبت عن كل أسئلة هذه الفئة. نعيد عليك ما أخطأت فيه أولاً.')}
-  run={kind,l,qs:list,i:0,a:list.map(()=>({c:-1,done:0})),end:kind==='mock'?Date.now()+MOCK.min*60000:0};
+async function loadBoard(l){const el=$('#lb');try{const r=await call('kBoard',{code:me.code,lv:l});if(!$('#lb'))return;
+  if(!r.top||!r.top.length){el.innerHTML='<p style="margin-top:10px">لا أحد في اللوحة بعد. كن أول من يقفز!</p>';return}
+  el.innerHTML=`<ol class="lb">${r.top.map((x,i)=>`<li class="${x.me?'me':''}"><b class="num">${i+1}</b><bdi>${h(x.name)}</bdi><b class="num">${x.hops} م</b></li>`).join('')}</ol>${r.rank&&r.rank>r.top.length?`<p class="mute" style="margin-top:8px">ترتيبك: ${r.rank}</p>`:''}`}
+  catch(e){if($('#lb'))el.innerHTML='<p class="mute" style="margin-top:10px">تظهر لوحة المتصدرين قريباً.</p>'}}
+
+/* ---------- الجلسات ---------- */
+function order(list){const un=sh(list.filter(q=>!ST.q[q.id])),wr=sh(list.filter(q=>ST.q[q.id]&&!ST.q[q.id].r)),rt=sh(list.filter(q=>ST.q[q.id]&&ST.q[q.id].r));return [...un,...wr,...rt]}
+async function start(kind,arg){
+  const l=ST.lv||1,qs=await getBank(l);let list,title;
+  if(kind==='station'){const s=stState(l)[arg];if(!s.open){toast('هذه المحطة مقفلة. أجب عن 8 أسئلة صحيحة في المحطة السابقة لتفتحها.');return}const rem=s.qs.filter(q=>!(ST.q[q.id]||{}).r);list=rem.length?order(rem):sh(s.qs);title='المحطة '+(+arg+1)}
+  else if(kind==='daily'){list=[dailyQ(l)];title='تحدي اليوم'}
+  else if(kind==='pouch'){const now=Date.now(),ids=Object.entries(ST.pouch).sort((a,b)=>(a[1].due>now)-(b[1].due>now)||a[1].due-b[1].due).map(([id])=>id);for(const id of ids)await getBank(+id[1]);list=ids.map(byId).filter(Boolean).slice(0,10);title='جيب الكنغر'}
+  else if(kind==='skill'){list=order(qs.filter(q=>q.sk===arg)).slice(0,10);title=SK[arg]}
+  else if(kind==='mock'){list=[3,4,5].flatMap(t=>order(qs.filter(q=>q.pt===t)).slice(0,10));title='الاختبار بالنظام الرسمي'}
+  if(!list||!list.length){toast('لا توجد أسئلة هنا الآن.');return}
+  run={kind,arg,l,title,qs:list,i:0,a:list.map(()=>({c:-1,done:0,s:0})),t0:Date.now(),end:kind==='mock'?Date.now()+MOCK.min*60000:0};
   quiz();
 }
-function letters(q){return q.fo?AR.map((a,k)=>a+' '+EN[k]):AR.map((a,k)=>a)}
 function quiz(){
-  const r=run,q=r.qs[r.i],A=r.a[r.i],mock=r.kind==='mock',rev=!mock&&A.done||r.review;
+  const r=run,q=r.qs[r.i],A=r.a[r.i],mock=r.kind==='mock',rev=(!mock&&A.done)||r.review,inP=!!(ST.pouch[q.id]&&ST.pouch[q.id].saved);
   const img=q.img?q.img.replace(/\{L(\d)\}/g,(m,k)=>AR[k]+' ('+EN[k]+')'):'';
   const opt=(o,k)=>{const cls=rev?(k===q.a?'y':k===A.c?'n':''):(k===A.c?'sel':'');const e=q.oe[k]!==o?`<small dir="ltr">${tx(q.oe[k])}</small>`:'';
-    return `<button class="opt ${cls}" data-c="${k}" ${rev?'disabled':''}><b>${q.fo?AR[k]+' '+EN[k]:AR[k]}</b><span>${q.fo?'':tx(o)}${q.fo?'':e}</span>${rev&&k===q.a?'<em class="mute" style="margin-inline-start:auto;font-size:14px">الصحيحة</em>':''}</button>`};
-  show(`<div class="quiz"><div class="top"><span><span class="pt pt${q.pt}">${q.pt} نقاط</span> <span class="mute num">السؤال ${r.i+1} من ${r.qs.length}</span></span>${mock&&!r.review?'<span class="clk num" id="clk"></span>':''}<button class="b s" data-go="quit">${r.review?'رجوع':'خروج'}</button></div>
-${mock?`<div class="steps">${r.qs.map((x,k)=>`<button data-j="${k}" class="${k===r.i?'cur ':''}${r.review?(r.a[k].c===x.a?'y':'n'):(r.a[k].c>=0?'did':'')}" aria-label="السؤال ${k+1}">${k+1}</button>`).join('')}</div>`:''}
+    return `<button class="opt ${cls}" data-c="${k}" ${rev?'disabled':''}><b>${q.fo?AR[k]+' '+EN[k]:AR[k]}</b><span>${q.fo?'':tx(o)+e}</span>${rev&&k===q.a?'<em class="mute" style="margin-inline-start:auto;font-size:14px">الصحيحة</em>':''}</button>`};
+  const doneN=r.a.filter(a=>a.done||(mock&&a.c>=0)).length;
+  show(`<div class="quiz"><div class="top"><span><b>${h(r.title)}</b> · <span class="pt pt${q.pt}">${q.pt} نقاط</span> <span class="mute num">${r.i+1} / ${r.qs.length}</span></span>${mock&&!r.review?'<span class="clk num" id="clk"></span>':''}<button class="b s" data-go="quit">${r.review?'رجوع':'خروج'}</button></div>
+<div class="hop" aria-hidden="true"><b style="width:${100*doneN/r.qs.length}%"></b></div>
+${mock?`<div class="steps">${r.qs.map((x,k)=>`<button data-j="${k}" class="${k===r.i?'cur ':''}${r.review?(r.a[k].c<0?'k':r.a[k].c===x.a?'y':'n'):(r.a[k].c>=0?'did':'')}" aria-label="السؤال ${k+1}">${k+1}</button>`).join('')}</div>`:''}
 <p class="q">${tx(q.ar)}</p>${ST.en?`<p class="en" dir="ltr" lang="en">${tx(q.en)}</p>`:''}
 ${img?`<div class="fig">${img}</div>`:''}
 <div class="opts">${q.oa.map(opt).join('')}</div>
-${rev?`<div class="ex"><b>${A.c===q.a?'إجابة صحيحة.':A.c<0?'لم تُجب عن هذا السؤال.':'الإجابة الصحيحة: '+AR[q.a]+'.'}</b>\n${tx(q.xa)}${ST.en?`<div class="en" dir="ltr" lang="en">${tx(q.xe)}</div>`:''}</div>`:''}
-<div class="nav">${r.i>0&&(mock||r.review)?'<button class="b" data-go="prev">السابق</button>':''}${mock&&!r.review?(r.i<r.qs.length-1?'<button class="b p grow" data-go="next">التالي</button>':'<button class="b p grow" data-go="finish">إنهاء الاختبار</button>'):(r.review?(r.i<r.qs.length-1?'<button class="b p grow" data-go="next">التالي</button>':''):(A.done?`<button class="b p grow" data-go="${r.i<r.qs.length-1?'next':'done'}">${r.i<r.qs.length-1?'التالي':'النتيجة'}</button>`:'<button class="b p grow" data-go="check" '+(A.c<0?'disabled':'')+'>تحقق</button>'))}
-<button class="b s" data-go="en" title="إظهار النص الإنجليزي أو إخفاؤه">${ST.en?'إخفاء الإنجليزية':'English'}</button></div></div>`);
-  if(mock&&!r.review){const tick=()=>{const s=Math.max(0,Math.round((r.end-Date.now())/1000)),e=$('#clk');if(e)e.textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');if(!s){clearInterval(clock);finish(true)}};tick();clock=setInterval(tick,1000)}
+${mock&&!r.review&&A.c>=0?'<div><button class="lnk" data-go="clear">إلغاء اختياري (ترك السؤال)</button></div>':''}
+${rev?`<div class="ex"><b>${A.c===q.a?'إجابة صحيحة. قفزة '+(q.pt===3?'صغيرة':q.pt===4?'متوسطة':'كبيرة')+'!':A.c<0?'تركت هذا السؤال.':'الإجابة الصحيحة: '+AR[q.a]+'. دخل السؤال جيب الكنغر وسيعود إليك.'}</b>\n${tx(q.xa)}${ST.en?`<div class="en" dir="ltr" lang="en">${tx(q.xe)}</div>`:''}</div>`:''}
+<div class="tools"><button class="b s" data-go="save">${inP?'محفوظ في الجيب ✓':'احفظ في الجيب'}</button><button class="b s" data-go="en">${ST.en?'إخفاء الإنجليزية':'English'}</button></div>
+<div class="nav">${r.i>0&&(mock||r.review)?'<button class="b" data-go="prev">السابق</button>':''}${mock&&!r.review?(r.i<r.qs.length-1?'<button class="b p grow" data-go="next">التالي</button>':'<button class="b p grow" data-go="finish">إنهاء الاختبار</button>'):(r.review?(r.i<r.qs.length-1?'<button class="b p grow" data-go="next">التالي</button>':''):(A.done?`<button class="b p grow" data-go="${r.i<r.qs.length-1?'next':'done'}">${r.i<r.qs.length-1?'التالي':'النتيجة'}</button>`:'<button class="b p grow" data-go="check" '+(A.c<0?'disabled':'')+'>تحقق</button>'))}</div></div>`);
+  if(mock&&!r.review){const tick=()=>{const s=Math.max(0,Math.round((r.end-Date.now())/1000)),e=$('#clk');if(e){e.textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');if(s<300)e.style.color='var(--bad)'}if(!s){clearInterval(clock);finish(true)}};tick();clock=setInterval(tick,1000)}
 }
-function mark(q,ok){let f=ST.s[q.id]|0;if(!(f&1))f=1|(ok?2:0);f=ok?f|4:f&~4;ST.s[q.id]=f;save()}
+function lap(){const r=run;r.a[r.i].s+=Math.min(600,(Date.now()-r.t0)/1000);r.t0=Date.now()}
+function check(){const r=run,q=r.qs[r.i],A=r.a[r.i];lap();A.done=1;const ok=A.c===q.a;record(q,ok,A.c,r.kind,A.s);
+  if(r.kind==='daily'){const t=today(),s=ST.streak;ST.daily[r.l]=Object.assign(ST.daily[r.l]||{},{done:1,ok:ok?1:0});if(s.last!==t){s.n=s.last===dayAdd(t,-1)?s.n+1:1;s.last=t}save()}
+  quiz()}
 function finish(auto){
-  const r=run;let sc=0;const by={3:[0,0],4:[0,0],5:[0,0]};
-  r.qs.forEach((q,k)=>{const ok=r.a[k].c===q.a;by[q.pt][1]++;if(ok){sc+=q.pt;by[q.pt][0]++}mark(q,ok)});
-  ST.m.push({at:Date.now(),lv:r.l,sc});ST.m=ST.m.slice(-40);save();r.review=1;r.sc=sc;r.by=by;result(auto)}
+  const r=run;lap();let off=30,right=0,wrong=0;const by={3:[0,0,0],4:[0,0,0],5:[0,0,0]};
+  r.qs.forEach((q,k)=>{const c=r.a[k].c;by[q.pt][2]++;if(c<0)return;const ok=c===q.a;if(ok){off+=q.pt;right++;by[q.pt][0]++}else{off-=q.pt/4;wrong++;by[q.pt][1]++}record(q,ok,c,'mock',r.a[k].s)});
+  off=Math.round(off*100)/100;ST.mocks.push({at:Date.now(),lv:r.l,off,right,wrong,n:r.qs.length});ST.mocks=ST.mocks.slice(-40);save();
+  r.review=1;r.off=off;r.right=right;r.wrong=wrong;r.by=by;result(auto);sync()}
+function medal(off){return MEDAL.find(m=>off>=m[0])}
 function result(auto){
-  const r=run,mock=r.kind==='mock';const right=r.qs.filter((q,k)=>r.a[k].c===q.a).length;
-  show(`<header>${logo}</header><main class="band grid"><h1>${mock?'نتيجة الاختبار المحاكي':'انتهى التدريب'}</h1>${auto?'<p>انتهى الوقت، فأُنهي الاختبار تلقائياً.</p>':''}
-<div class="facts">${mock?`<div><span class="big num">${r.sc} / 120</span><span class="mute">الدرجة</span></div>`:''}<div><span class="big num">${right} / ${r.qs.length}</span><span class="mute">إجابات صحيحة</span></div></div>
-${mock?`<div class="card"><h2>حسب فئة النقاط</h2><div class="bars" style="margin-top:12px">${[3,4,5].map(t=>`<div class="bar"><span><span class="pt pt${t}">${t} نقاط</span></span><i><s style="width:${100*r.by[t][0]/r.by[t][1]}%"></s></i><b class="num">${r.by[t][0]} / ${r.by[t][1]}</b></div>`).join('')}</div></div>`:''}
-<div class="row">${mock?'<button class="b p" data-go="review">راجع الإجابات والشرح</button>':''}<button class="b ${mock?'':'p'}" data-go="again">${mock?'اختبار جديد':'تدريب جديد'}</button><button class="b" data-go="home">الرئيسية</button></div></main>`)}
+  const r=run,mock=r.kind==='mock';const right=mock?r.right:r.qs.filter((q,k)=>r.a[k].c===q.a).length;const gained=r.qs.reduce((a,q,k)=>a+(r.a[k].c===q.a?q.pt:0),0);const md=mock&&medal(r.off);
+  show(`<header class="wrap">${logo}</header><main class="wrap grid" style="padding-top:10px;padding-bottom:30px"><h1>${mock?'نتيجة الاختبار':'انتهت الجولة'}</h1>${auto?'<p>انتهى الوقت، فأُنهي الاختبار تلقائياً.</p>':''}
+<div class="facts">${mock?`<div><span class="big num">${r.off} / 150</span><span class="mute">الدرجة بالنظام الرسمي</span></div><div><span class="big num">${right}</span><span class="mute">صحيحة</span></div><div><span class="big num">${r.wrong}</span><span class="mute">خاطئة</span></div><div><span class="big num">${r.qs.length-right-r.wrong}</span><span class="mute">متروكة</span></div>`:`<div><span class="big num">${right} / ${r.qs.length}</span><span class="mute">إجابات صحيحة</span></div><div><span class="big num">+${gained} م</span><span class="mute">قفزات هذه الجولة</span></div>`}</div>
+${mock?`<div class="card"><h2>حسب فئة النقاط</h2><div class="bars" style="margin-top:10px">${[3,4,5].map(t=>`<div class="bar"><span><span class="pt pt${t}">${t} نقاط</span></span><i><s style="width:${100*r.by[t][0]/r.by[t][2]}%"></s></i><b class="num">${r.by[t][0]} / ${r.by[t][2]}</b></div>`).join('')}</div><p class="mute" style="margin-top:10px">كل إجابة خاطئة خصمت ربع درجة السؤال. ${r.wrong?'لو تركت الأسئلة الخاطئة لكانت درجتك '+Math.round((r.off+r.qs.reduce((a,q,k)=>a+(r.a[k].c>=0&&r.a[k].c!==q.a?q.pt/4:0),0))*100)/100+'.':''}</p></div>
+${md?`<div class="card" style="border:2px solid ${md[2]}"><h2>${icon.cup}حصلت على شهادة إنجاز ${md[1]}</h2><p style="margin:6px 0 12px">تجاوزت ${md[0]} نقطة. اعرض شهادتك واطبعها.</p><button class="b p" data-go="cert">اعرض الشهادة</button></div>`:'<p>تُمنح شهادة الإنجاز التدريبية من 80 نقطة فأكثر. واصل التدريب!</p>'}`:''}
+<div style="display:flex;gap:10px;flex-wrap:wrap">${mock?'<button class="b p" data-go="review">راجع الإجابات والشرح</button>':''}<button class="b ${mock?'':'p'}" data-go="again">${mock?'اختبار جديد':'جولة جديدة'}</button><button class="b" data-go="home">العودة إلى الرحلة</button></div></main>`)}
+function cert(){
+  const l=ST.lv||1,ms=ST.mocks.filter(m=>m.lv===l&&m.off!=null);if(!ms.length)return home();const m=ms.reduce((a,b)=>b.off>a.off?b:a),md=medal(m.off);if(!md)return home();
+  show(`<div class="noprint wrap" style="display:flex;gap:10px;padding-top:12px;flex-wrap:wrap"><button class="b p" data-go="print">طباعة أو حفظ PDF</button><button class="b" data-go="home">رجوع</button></div>
+<div class="cert"><svg class="medal" viewBox="0 0 96 96" aria-hidden="true"><path d="M30 4h14l8 30-10 6ZM66 4H52l-8 30 10 6Z" fill="#2f8f3e"/><circle cx="48" cy="60" r="30" fill="${md[2]}"/><circle cx="48" cy="60" r="22" fill="none" stroke="#fff" stroke-width="3"/><text x="48" y="70" text-anchor="middle" font-family="Cairo,sans-serif" font-weight="800" font-size="26" fill="#fff">${Math.floor(m.off)}</text></svg>
+<p style="font-weight:700;color:#5c6a5a">شهادة إنجاز تدريبية · ${md[1]}</p><h1>تدريبات مسابقة كانجارو</h1><p style="margin-top:14px">تشهد منصة لمّاح بأن الطالب/ة</p><p class="nm"><bdi>${h(me.name)}</bdi></p>
+<p>حقّق <b>${m.off}</b> نقطة من 150 في اختبار محاكٍ بنظام المسابقة الرسمي<br>لمستوى ${h(LV[l][0])} بتاريخ ${new Date(m.at).toLocaleDateString('ar-SA-u-ca-gregory-nu-latn',{day:'numeric',month:'long',year:'numeric'})}</p>
+<p style="margin-top:22px;font-size:14px;color:#5c6a5a">شهادة تدريبية من منصة لمّاح، وليست صادرة عن مسابقة كانجارو الرسمية. رمز التحقق: <span dir="ltr">${h(me.code)}-${m.at.toString(36).slice(-5).toUpperCase()}</span></p></div>`)}
+
+/* ---------- الأحداث ---------- */
+const GO={
+  out:()=>{dlg.innerHTML=`<h2>تسجيل الخروج؟</h2><p style="margin:10px 0 16px">احفظ رمزك <b dir="ltr">${h(me.code)}</b> لتعود إلى تقدمك.</p><div style="display:flex;gap:10px"><button class="b p" id="y">خروج</button><button class="b" id="n">رجوع</button></div>`;dlg.showModal();$('#y').onclick=()=>{dlg.close();mem.set('code');me=null;gate()};$('#n').onclick=()=>dlg.close()},
+  daily:()=>start('daily'),pouch:()=>start('pouch'),mock:()=>start('mock'),cert:cert,home:()=>{run=null;home()},print:()=>window.print(),
+  check:check,next:()=>{lap();run.i++;quiz()},prev:()=>{lap();run.i--;quiz()},done:()=>result(),review:()=>{run.i=0;quiz()},again:()=>start(run.kind,run.arg),
+  clear:()=>{run.a[run.i].c=-1;quiz()},
+  en:()=>{ST.en=ST.en?0:1;save();quiz()},
+  save:()=>{const id=run.qs[run.i].id,p=ST.pouch[id];if(p&&p.saved){if(p.auto)delete p.saved;else delete ST.pouch[id];toast('أُخرج السؤال من الجيب.')}else{ST.pouch[id]=Object.assign(p||{box:0,due:Date.now()+DAY},{saved:1});toast('حُفظ السؤال في جيب الكنغر.')}save();quiz()},
+  finish:()=>{const left=run.a.filter(a=>a.c<0).length;dlg.innerHTML=`<h2>إنهاء الاختبار؟</h2><p style="margin:10px 0 16px">${left?'تركت '+left+' من الأسئلة، ولن يُخصم عليها شيء.':'أجبت عن كل الأسئلة.'} لا يمكن تعديل الإجابات بعد الإنهاء.</p><div style="display:flex;gap:10px"><button class="b p" id="y">إنهاء</button><button class="b" id="n">متابعة الحل</button></div>`;dlg.showModal();$('#y').onclick=()=>{dlg.close();finish()};$('#n').onclick=()=>dlg.close()},
+  quit:()=>{if(run.review)return result();if(run.kind==='mock'){dlg.innerHTML='<h2>الخروج من الاختبار؟</h2><p style="margin:10px 0 16px">لن تُحفظ إجاباتك في هذا الاختبار.</p><div style="display:flex;gap:10px"><button class="b p" id="y">خروج</button><button class="b" id="n">متابعة</button></div>';dlg.showModal();$('#y').onclick=()=>{dlg.close();run=null;home()};$('#n').onclick=()=>dlg.close()}else{run=null;home();sync()}}
+};
 app.addEventListener('click',async e=>{
-  const t=e.target.closest('button');if(!t)return;
-  if(t.dataset.lv){ST.lv=+t.dataset.lv;save();home();return}
-  if(t.dataset.j){run.i=+t.dataset.j;quiz();return}
-  if(t.dataset.c&&run&&!t.disabled){run.a[run.i].c=+t.dataset.c;quiz();return}
-  const g=t.dataset.go;if(!g)return;
+  const t=e.target.closest('button,[data-st]');if(!t)return;const d=t.dataset;
   try{
-  if(g==='practice'||g==='mock')await start(g);
-  else if(g==='check'){const q=run.qs[run.i],A=run.a[run.i];A.done=1;mark(q,A.c===q.a);quiz()}
-  else if(g==='next'){run.i++;quiz()}else if(g==='prev'){run.i--;quiz()}
-  else if(g==='done')result();
-  else if(g==='en'){ST.en=ST.en?0:1;save();quiz()}
-  else if(g==='finish'){const left=run.a.filter(a=>a.c<0).length;dlg.innerHTML=`<h2>إنهاء الاختبار؟</h2><p style="margin:10px 0 16px">${left?'لم تُجب عن '+left+' من الأسئلة.':'أجبت عن كل الأسئلة.'} لا يمكن تعديل الإجابات بعد الإنهاء.</p><div class="row"><button class="b p" id="y">إنهاء</button><button class="b" id="n">متابعة الحل</button></div>`;dlg.showModal();$('#y').onclick=()=>{dlg.close();finish()};$('#n').onclick=()=>dlg.close()}
-  else if(g==='quit'){if(run.review){result();return}if(run.kind==='mock'){dlg.innerHTML='<h2>الخروج من الاختبار؟</h2><p style="margin:10px 0 16px">لن تُحفظ إجاباتك في هذا الاختبار.</p><div class="row"><button class="b p" id="y">خروج</button><button class="b" id="n">متابعة</button></div>';dlg.showModal();$('#y').onclick=()=>{dlg.close();run=null;home()};$('#n').onclick=()=>dlg.close()}else{run=null;home()}}
-  else if(g==='review'){run.i=0;quiz()}
-  else if(g==='again')await start(run.kind);
-  else if(g==='home'){run=null;home()}
+  if(d.lv){ST.lv=+d.lv;save();home();return}
+  if(d.st!=null){await start('station',+d.st);return}
+  if(d.sk){await start('skill',d.sk);return}
+  if(d.j){lap();run.i=+d.j;quiz();return}
+  if(d.c&&run&&!t.disabled){run.a[run.i].c=+d.c;quiz();return}
+  if(d.go&&GO[d.go])await GO[d.go]();
   }catch(err){toast(err.message)}
 });
+app.addEventListener('keydown',e=>{const t=e.target.closest('[data-st]');if(t&&(e.key==='Enter'||e.key===' ')){e.preventDefault();start('station',+t.dataset.st).catch(x=>toast(x.message))}});
+document.addEventListener('submit',async e=>{e.preventDefault();const f=e.target,b=f.querySelector('button.p'),er=$('.err');b.disabled=true;if(er)er.textContent='';
+  try{if(f.dataset.f==='enter'){me=await call('me',{code:$('#code').value.trim()});mem.set('code',me.code);await boot()}
+    else{me=await call('register',{name:$('#name').value,grade:$('#grade').value,lang:'ar',gov:$('#gov').value});mem.set('code',me.code);await boot();dlg.innerHTML=`<h2>هذا رمزك، احفظه</h2><p style="margin:8px 0">ستحتاج إليه للعودة إلى تقدمك من أي جهاز، وفي قسم تدريبات مقياس موهبة.</p><p><span class="code">${h(me.code)}</span></p><button class="b p" id="n" style="margin-top:14px">حفظته</button>`;dlg.showModal();$('#n').onclick=()=>dlg.close()}}
+  catch(x){if(er)er.textContent=x.message;else toast(x.message)}b.disabled=false});
+addEventListener('beforeunload',e=>{if(run&&run.kind==='mock'&&!run.review&&run.a.some(a=>a.c>=0))e.preventDefault()});
+addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&me&&ST&&ST.pend.length)sync()});
+async function boot(){load();await restore();if(!ST.lv)ST.lv=me.grade?lvOf(+me.grade):1;save();await home()}
 (async()=>{
   const hc=location.hash.match(/c=([A-Za-z0-9]+)/);if(hc){mem.set('code',hc[1].toUpperCase());history.replaceState(null,'',location.pathname)}
+  call('hello').then(x=>{hello=x||hello}).catch(()=>{});
   const code=mem.get('code');
-  if(code){try{me=await call('me',{code});me.code=me.code||code}catch(e){me=null}}
-  if(!me){show(`<header>${logo}</header><main class="band"><div class="card" style="max-width:560px;margin:auto;text-align:center"><img src="logo.png" width="120" height="130" alt="شعار مسابقة كانجارو موهبة" style="margin:auto"><h1 style="font-size:28px;margin-top:10px">ادخل برمز لمّاح أولاً</h1><p style="margin:8px 0 16px">يحتاج قسم كانجارو إلى رمز لمّاح حتى يُحفظ تقدمك. ادخل برمزك أو سجّل أول مرة، ثم اختر «مسابقة كانجارو».</p><a class="b p" href="../">الدخول إلى لمّاح</a></div></main>`);return}
-  load();if(!ST.lv)ST.lv=me.grade?lvOf(+me.grade):1;save();home();
+  if(!code)return gate();
+  try{me=await call('me',{code});me.code=me.code||code;await boot()}catch(e){gate(e.message)}
 })();
 </script>
 </body>
