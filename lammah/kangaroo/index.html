@@ -104,11 +104,11 @@ function load(){
 }
 function save(){ST.upd=Date.now();mem.set(key(),JSON.stringify(ST))}
 const qs_=l=>BANK[l]||[];
-function hops(l){return qs_(l).reduce((a,q)=>a+((ST.q[q.id]||{}).r>0?q.pt:0),0)}
+function hops(l){return qs_(l).reduce((a,q)=>{const v=ST.q[q.id];if(v&&!v.p)v.p=q.pt;return a+(v&&v.r>0?q.pt:0)},0)}
 function stations(l){const qs=qs_(l),T={3:[],4:[],5:[]};qs.forEach(q=>T[q.pt].push(q));return Array.from({length:10},(_,k)=>[...T[3].slice(k*5,k*5+5),...T[4].slice(k*5,k*5+5),...T[5].slice(k*5,k*5+5)])}
 function stState(l){const S=stations(l);let open=true;return S.map((qs,k)=>{const c=qs.filter(q=>(ST.q[q.id]||{}).r>0).length;const o={k,qs,c,open};open=open&&c>=8;return o})}
 function record(q,ok,c,kind,sec){
-  const s=ST.q[q.id]||(ST.q[q.id]={n:0,r:0});if(!s.n)s.f=ok?1:0;s.n++;if(ok)s.r++;s.t=Date.now();
+  const s=ST.q[q.id]||(ST.q[q.id]={n:0,r:0});s.p=q.pt;if(!s.n)s.f=ok?1:0;s.n++;if(ok)s.r++;
   const p=ST.pouch[q.id];
   if(!ok){if(p){p.box=0;p.due=Date.now()+DAY}else ST.pouch[q.id]={box:0,due:Date.now()+DAY,auto:1}}
   else if(p&&(kind==='pouch'||p.due<=Date.now())){p.box++;if(p.box>=BOX.length&&!p.saved)delete ST.pouch[q.id];else p.due=Date.now()+BOX[Math.min(p.box,BOX.length-1)]*DAY}
@@ -116,7 +116,7 @@ function record(q,ok,c,kind,sec){
   save();
 }
 let syncing=0;
-async function sync(){if(syncing||!me)return;syncing=1;try{const items=ST.pend.slice(0,200);const st=Object.assign({},ST,{pend:undefined});await call('kSync',{code:me.code,items,st:JSON.stringify(st),lv:ST.lv,hops:hops(ST.lv||1)});ST.pend=ST.pend.slice(items.length);mem.set(key(),JSON.stringify(ST))}catch(e){}syncing=0}
+async function sync(){if(syncing||!me)return;syncing=1;try{const items=ST.pend.slice(0,200);const st=Object.assign({},ST,{pend:undefined});const hl=[1,2,3,4,5].map(l=>Object.entries(ST.q).reduce((a,[id,v])=>a+(id[1]==l&&v.r>0?(v.p||0):0),0));await call('kSync',{code:me.code,items,st:JSON.stringify(st),lv:ST.lv||1,hl});ST.pend=ST.pend.slice(items.length);mem.set(key(),JSON.stringify(ST))}catch(e){}syncing=0}
 async function restore(){try{const r=await call('kState',{code:me.code});if(r&&r.st){const s=JSON.parse(r.st);if((s.upd||0)>(ST.upd||0)){s.pend=ST.pend||[];ST=s;mem.set(key(),JSON.stringify(ST))}}}catch(e){}}
 
 /* ---------- رسوم ---------- */
