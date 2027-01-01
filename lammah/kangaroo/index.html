@@ -103,7 +103,9 @@ function load(){
   try{ST=JSON.parse(mem.get(key())||'null')}catch(e){ST=null}
   if(!ST){ST={v:2,lv:0,q:{},pouch:{},daily:{},streak:{n:0,last:''},mocks:[],en:1,pend:[],upd:0};
     try{const o=JSON.parse(mem.get('kang_'+me.code)||'null');if(o){for(const id in o.s||{}){const f=o.s[id];ST.q[id]={n:1,r:f&4?1:0,f:f&2?1:0}}ST.mocks=(o.m||[]).map(m=>({at:m.at,lv:m.lv,off:null,right:null,sc:m.sc}));ST.lv=o.lv||0}}catch(e){}}
+  ST=norm(ST);
 }
+function norm(o){o=Object.assign({v:2,lv:0,q:{},pouch:{},daily:{},streak:{n:0,last:''},mocks:[],en:1,pend:[],upd:0},o||{});for(const k of ['q','pouch','daily'])if(!o[k]||typeof o[k]!=='object')o[k]={};if(!o.streak||typeof o.streak!=='object')o.streak={n:0,last:''};if(!Array.isArray(o.mocks))o.mocks=[];if(!Array.isArray(o.pend))o.pend=[];return o}
 function save(){ST.upd=Date.now();mem.set(key(),JSON.stringify(ST))}
 const qs_=l=>BANK[l]||[];
 function hops(l){return qs_(l).reduce((a,q)=>{const v=ST.q[q.id];if(v&&!v.p)v.p=q.pt;return a+(v&&v.r>0?q.pt:0)},0)}
@@ -119,7 +121,7 @@ function record(q,ok,c,kind,sec){
 }
 let syncing=0;
 async function sync(){if(syncing||!me)return;syncing=1;try{const items=ST.pend.slice(0,200);const st=Object.assign({},ST,{pend:undefined});const hl=[1,2,3,4,5].map(l=>Object.entries(ST.q).reduce((a,[id,v])=>a+(id[1]==l&&v.r>0?(v.p||0):0),0));await call('kSync',{code:me.code,items,st:JSON.stringify(st),lv:ST.lv||1,hl});ST.pend=ST.pend.slice(items.length);mem.set(key(),JSON.stringify(ST))}catch(e){}syncing=0}
-async function restore(){try{const r=await call('kState',{code:me.code});if(r&&r.st){const s=JSON.parse(r.st);if((s.upd||0)>(ST.upd||0)){s.pend=ST.pend||[];ST=s;mem.set(key(),JSON.stringify(ST))}}}catch(e){}}
+async function restore(){try{const r=await call('kState',{code:me.code});if(r&&r.st){const s=JSON.parse(r.st);if((s.upd||0)>(ST.upd||0)){s.pend=ST.pend||[];ST=norm(s);mem.set(key(),JSON.stringify(ST))}}}catch(e){}}
 
 /* ---------- رسوم ---------- */
 const land=`<svg class="land" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70 C150 40 260 90 420 62 S700 30 860 60 1080 50 1200 66 V120 H0Z" fill="light-dark(#e9d5a8,#1b3a26)"/><path d="M0 92 C200 70 340 108 560 88 S900 74 1200 92 V120 H0Z" fill="light-dark(#dcc08a,#173322)"/></svg>`;
