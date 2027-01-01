@@ -54,7 +54,7 @@ button.bar:hover{background:var(--soft)}
 .ex{padding:16px;border-radius:16px;background:var(--soft);white-space:pre-line;margin-bottom:16px}
 .tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .nav{position:sticky;bottom:0;margin-top:auto;display:flex;gap:10px;background:var(--bg);border-top:1px solid var(--line);padding:10px 0 calc(10px + env(safe-area-inset-bottom,0px))}.nav .b{min-height:52px}.nav .grow{flex:1}
-.steps{display:flex;flex-wrap:wrap;gap:5px;margin:12px 0}.steps button{width:32px;height:32px;padding:0;border:0;border-radius:8px;background:var(--soft);font-size:13px}.steps .cur{outline:3px solid var(--ink)}.steps .did{background:var(--btn);color:var(--btnt)}.steps .y{background:var(--ok);color:var(--bg)}.steps .n{background:var(--bad);color:var(--bg)}.steps .k{background:var(--soft);color:var(--mute)}
+.steps{display:flex;flex-wrap:wrap;gap:5px;margin:12px 0}.steps button{width:32px;height:32px;padding:0;border:0;border-radius:8px;background:var(--soft);font-size:13px}.steps .cur{outline:3px solid var(--ink)}.steps .did{background:var(--btn);color:var(--btnt)}.steps .y{background:var(--ok);color:var(--bg)}.steps .n{background:var(--bad);color:var(--bg)}.steps .k{background:var(--soft);color:var(--mute)}.steps .fl{box-shadow:inset 0 -4px 0 var(--och)}.pgrid .fl{box-shadow:inset 0 -4px 0 var(--och)}
 dialog{border:0;border-radius:20px;padding:22px;max-width:min(92vw,460px);background:var(--card);color:var(--ink)}dialog::backdrop{background:#0008}
 #toast{position:fixed;inset-inline:0;bottom:90px;text-align:center;pointer-events:none;z-index:9}#toast span{display:inline-block;background:var(--btn);color:var(--btnt);padding:9px 18px;border-radius:14px;max-width:90vw}
 .code{font:800 34px/1.2 Cairo,monospace;letter-spacing:4px;direction:ltr;display:inline-block;padding:6px 16px;border-radius:12px;background:var(--soft)}
@@ -88,8 +88,15 @@ const AR=['أ','ب','ج','د','هـ'],EN=['A','B','C','D','E'];
 const OFFICIAL='https://www.kangarooksa.org/about-competition/question-models/';
 const DF='https://drive.google.com/drive/folders/';
 const BAG={1:['1UKkoWpMAKXG71quDNGijEznotAgT-5zZ','17rMK_6-R-zuOlnal0tMqeFnQ16TiRaqr','11WztbyULLjNmCtgH95VXQyhst3wKnKcy'],2:['17Otbzm3Fy43VimPzsgQ0u4eCzrn2Tt_D','1oLNXAgj92i4dUZ7lPbP8TJRcjY7mLOCI','11WztbyULLjNmCtgH95VXQyhst3wKnKcy'],3:['1k8HVt9mYwdOyeUYuB_dGh2NMnPFIWlei','1_MzguIj9igJbl8pvajPGvw6rfnMuWpt4','1qIfRRVeku7mmFX1q6cb-A28h2Jg6yk7S'],4:['1YARJhzsBaLyrcN06RUhS7TfWDLk544kD','1GMoS4RuGihgxB5Tr8vC4ArNAUhHQu1J5','1f3cLpcp7dujAb2KXg7iscdJL1Ef9wO3Q'],5:['1QeIekRbIgEt1-PiLBMZR8XiM0ZQuMKLP','1BVaWxUaroVtDRm9jRYuRPpKQN5LJAFPG','1n0PXDo_dkFP8CbcqB9MQ6vcsc5ZkLnRR']};
-const MOCK={n:30,min:75},DAY=864e5,BOX=[1,3,7];
-const MEDAL=[[120,'ذهبية','#e8a71a'],[100,'فضية','#9aa4ad'],[80,'برونزية','#b8733a']];
+const DAY=864e5,BOX=[1,3,7];const MOCK={min:90};const TIME=n=>n===24?75:90,NQ=l=>l===1?24:30;
+const CUT={3:[96,89,80],4:[96,87,79],5:[120,105,94],6:[120,106,93],7:[107,99,92],8:[106,97,90],9:[116,109,104],10:[117,113,108],11:[109,99,92],12:[110,92,75]};
+const GN={3:'الثالث الابتدائي',4:'الرابع الابتدائي',5:'الخامس الابتدائي',6:'السادس الابتدائي',7:'الأول المتوسط',8:'الثاني المتوسط',9:'الثالث المتوسط',10:'الأول الثانوي',11:'الثاني الثانوي',12:'الثالث الثانوي'};
+const MD={3:['ذهبية','#e8a71a'],2:['فضية','#9aa4ad'],1:['برونزية','#b8733a']};
+const gradeFor=l=>{const g=+(me&&me.grade)||0;return g&&lvOf(g)===l?g:({1:3,2:5,3:7,4:9,5:11})[l]};
+function mdOf(sc,l){const c=CUT[gradeFor(l)];return sc>=c[0]?3:sc>=c[1]?2:sc>=c[2]?1:0}
+const EXAMTIP='في الاختبار الرسمي: حاسوب مكتبي أو محمول بكاميرا وصوت، والجوال والتابلت ممنوعان. تظهر الأسئلة واحداً تلو الآخر، ويمكنك الرجوع إليها ووضع علامة وتعديل الإجابة قبل التسليم. ولا تُخصم درجات على الخطأ في نظام موهبة، فأجب عن كل الأسئلة.';
+function medalBox(sc,max,l){const g=gradeFor(l),c=CUT[g],m=mdOf(sc,l);const nx=m===3?null:c[3-m-1];const need=nx==null?0:nx-sc;
+  return `<div class="card" style="border:2px solid ${m?MD[m][1]:'var(--line)'}"><h2>${icon.cup}${m?'في مستوى الميدالية '+MD[m][0]:'لم تبلغ حد الميدالية بعد'}</h2><p style="margin-top:6px">حدود ميداليات ${GN[g]} في دورة 2026 من ${max}: ذهبية <b>${c[0]}</b>، فضية <b>${c[1]}</b>، برونزية <b>${c[2]}</b>. ودرجتك <b>${sc}</b>.</p>${nx!=null?`<p style="margin-top:4px"><b>هدفك التالي:</b> ${need} ${need===1?'نقطة':'نقاط'} للوصول إلى ${m===0?'البرونزية':m===1?'الفضية':'الذهبية'}.</p>`:'<p style="margin-top:4px"><b>أحسنت!</b> بلغت حد الذهبية.</p>'}<p class="mute" style="font-size:14px;margin-top:6px">الحدود تتغير من دورة إلى أخرى، فهي مؤشر تقريبي.</p>${m?'<button class="b p" data-go="cert" style="margin-top:10px">اعرض شهادة الإنجاز</button>':''}</div>`}
 let me=null,ST=null,BANK={},run=null,clock,toastT,hello={open:true},board=null;
 
 /* ---------- أدوات ---------- */
@@ -126,7 +133,7 @@ function record(q,ok,c,kind,sec){
   save();
 }
 let syncing=0;
-async function sync(){if(syncing||!me)return;syncing=1;try{const items=ST.pend.slice(0,200);const st=Object.assign({},ST,{pend:undefined});const hl=[1,2,3,4,5].map(l=>Object.entries(ST.q).reduce((a,[id,v])=>a+(id[1]==l&&v.r>0?(v.p||0):0),0));await call('kSync',{code:me.code,items,st:JSON.stringify(st),lv:ST.lv||1,hl});ST.pend=ST.pend.slice(items.length);mem.set(key(),JSON.stringify(ST))}catch(e){}syncing=0}
+async function sync(){if(syncing||!me)return;syncing=1;try{const items=ST.pend.slice(0,200);const st=Object.assign({},ST,{pend:undefined});const hl=[1,2,3,4,5].map(l=>Object.entries(ST.q).reduce((a,[id,v])=>a+(id[1]==l&&v.r>0?(v.p||0):0),0));st.pw=planW(ST.lv||1);await call('kSync',{code:me.code,items,st:JSON.stringify(st),lv:ST.lv||1,hl});ST.pend=ST.pend.slice(items.length);mem.set(key(),JSON.stringify(ST))}catch(e){}syncing=0}
 async function restore(){try{const r=await call('kState',{code:me.code});if(r&&r.st){const s=JSON.parse(r.st);if((s.upd||0)>(ST.upd||0)){s.pend=ST.pend||[];ST=norm(s);mem.set(key(),JSON.stringify(ST))}}}catch(e){}}
 
 /* ---------- رسوم ---------- */
@@ -172,21 +179,22 @@ function skills(l){const o={};for(const k in SK)o[k]={n:0,r:0,t:0};for(const q o
 async function home(){
   const l=ST.lv||1;try{await getBank(l)}catch(e){toast(e.message)}
   const hp=hops(l),S=stState(l),cur=S.find(s=>s.open&&s.c<15),dq=dailyQ(l),sr=streakRow(),pl=pouchList(),sk=skills(l);
-  const ms=ST.mocks.filter(m=>m.lv===l&&m.off!=null),best=ms.length?Math.max(...ms.map(m=>m.off)):null;
+  const ms=ST.mocks.filter(m=>m.lv===l&&m.v===3),bm=best3(l),best=bm?bm.sc+' / '+bm.max:null,nq=NQ(l);
   const dd=ST.daily[l]||{};
   show(`<header class="wrap">${logo}<a class="b s" href="../">الرئيسية</a><span class="num mute">رمزك <b dir="ltr">${h(me.code)}</b></span><button class="b s" data-go="out">خروج</button></header>
 <main><section class="hero wrap"><p class="mute" style="font-weight:700">مسابقة كانجارو · ${h(LV[l][0])}</p><h1>أهلاً <bdi>${h(me.name)}</bdi></h1>
-<div class="facts"><div><span class="big num">${hp}<small style="font-size:17px"> / 600 م</small></span><span class="mute">مسافة قفزاتك في هذا المستوى</span></div><div><span class="big num">${sr.n}</span><span class="mute">أيام متتالية في تحدي اليوم</span></div><div><span class="big num">${best==null?'—':best+' / 150'}</span><span class="mute">أفضل نتيجة في الاختبار الرسمي</span></div></div>
+<div class="facts"><div><span class="big num">${hp}<small style="font-size:17px"> / 600 م</small></span><span class="mute">مسافة قفزاتك في هذا المستوى</span></div><div><span class="big num">${sr.n}</span><span class="mute">أيام متتالية في تحدي اليوم</span></div><div><span class="big num">${best==null?'—':best}</span><span class="mute">أفضل نتيجة في اختبار كامل</span></div></div>
 <div class="lv" role="group" aria-label="المستوى">${[1,2,3,4,5].map(k=>`<button data-lv="${k}" aria-pressed="${k===l}">${LV[k][0]}</button>`).join('')}</div>${land}</section>
 <section class="wrap grid" style="gap:18px;padding-bottom:10px">
 <div class="card journey"><h2>${icon.hop}رحلة القفزات</h2><p class="mute" style="margin-top:4px">10 محطات في كل منها 15 سؤالاً. كل إجابة صحيحة قفزة: 3 نقاط قفزة صغيرة، و5 نقاط قفزة كبيرة. تُفتح المحطة التالية بعد 8 إجابات صحيحة.</p>${journeySvg(l)}<div class="row" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">${cur?`<button class="b p" data-st="${cur.k}">أكمل المحطة ${cur.k+1}</button><span class="mute num">${cur.c} من 15 صحيحة</span>`:'<b>أنهيت الرحلة كاملة في هذا المستوى!</b>'}</div></div>
+${planCard(l)}
 <div class="cols">
 <div class="card"><h2>${icon.sun}تحدي اليوم</h2><p class="mute" style="margin-top:4px">مسألة واحدة كل يوم. حافظ على سلسلة أيامك.</p><div class="streak" aria-label="آخر 7 أيام">${Array.from({length:7},(_,i)=>`<i class="${i<Math.min(sr.n,7)?'on':''}">${i+1}</i>`).join('')}</div>${dd.done?`<p><b>${dd.ok?'أحسنت! حللت تحدي اليوم.':'حاولت تحدي اليوم.'}</b> عد غداً لتحدٍّ جديد.</p>`:`<button class="b p" data-go="daily">حلّ تحدي اليوم</button> <span class="pt pt${dq.pt}">${dq.pt} نقاط</span>`}</div>
 <div class="card"><h2>${icon.pouch}جيب الكنغر</h2><p class="mute" style="margin-top:4px">يدخل الجيب كل سؤال أخطأت فيه، وما تحفظه بنفسك. السؤال الخاطئ يعود إليك كالبومرانغ بعد يوم، ثم بعد 3 أيام، ثم بعد أسبوع حتى تتقنه.</p><div class="facts"><div><span class="big num">${pl.all}</span><span class="mute">في الجيب</span></div><div><span class="big num">${pl.due}</span><span class="mute">${icon.boom.replace('class="ic"','class="ic" style="width:20px;height:20px;vertical-align:-4px"')} عادت إليك اليوم</span></div></div><button class="b ${pl.all?'p':''}" data-go="pouch" ${pl.all?'':'disabled'}>تدرّب من الجيب</button></div>
 </div>
 <div class="cols">
 <div class="card"><h2>${icon.skill}مهارات المسابقة</h2><p class="mute" style="margin-top:4px">دقتك في المحاولة الأولى لكل نوع. اضغط مهارة لتتدرب عليها.</p><div class="bars" style="margin-top:10px">${Object.keys(SK).map(k=>{const v=sk[k],p=v.n?Math.round(100*v.r/v.n):null;return `<button class="bar" data-sk="${k}"><span>${SK[k]}</span><i><s style="width:${p||0}%"></s></i><b class="num">${p==null?'—':p+'%'}</b></button>`}).join('')}</div></div>
-<div class="card"><h2>${icon.test}الاختبار بالنظام الرسمي</h2><p style="margin-top:4px">30 سؤالاً في 75 دقيقة. تبدأ بـ30 نقطة، وتكسب درجة السؤال عند الصواب، ويُخصم ربعها عند الخطأ، ولا يُخصم شيء عند الترك. الدرجة الكاملة 150.</p><p class="mute" style="margin:8px 0 12px;font-size:15px">إذا لم تعرف الإجابة فتركها أفضل من التخمين. وتحصل على شهادة إنجاز تدريبية من 80 نقطة فأكثر.</p><button class="b p" data-go="mock">ابدأ الاختبار</button>${ms.length?`<div class="bars" style="margin-top:14px">${ms.slice(-4).reverse().map((m,i)=>`<div class="bar"><span class="num">${new Date(m.at).toLocaleDateString('ar-SA-u-ca-gregory-nu-latn',{day:'numeric',month:'short'})}</span><i><s style="width:${m.off/1.5}%"></s></i><b class="num">${m.off}</b></div>`).join('')}</div>${best>=80?`<button class="lnk" data-go="cert">اعرض شهادتك</button>`:''}`:''}</div>
+<div class="card"><h2>${icon.test}اختبار محاكٍ</h2><p style="margin-top:4px">${nq} سؤالاً في ${TIME(nq)} دقيقة كما في المسابقة. 3 نقاط لكل سؤال في الثلث الأول، و4 في الثاني، و5 في الأخير، والدرجة الكاملة ${nq*4}. لا خصم على الخطأ في نظام موهبة.</p><p class="mute" style="margin:8px 0 12px;font-size:15px">تظهر بعده حدود ميداليات صفك في دورة 2026، وتحصل على شهادة إنجاز تدريبية إذا بلغت أحدها.</p><button class="b p" data-go="mock">ابدأ الاختبار</button>${ms.length?`<div class="bars" style="margin-top:14px">${ms.slice(-4).reverse().map(m=>`<div class="bar"><span class="num">${m.paper?'ورقة '+m.paper:new Date(m.at).toLocaleDateString('ar-SA-u-ca-gregory-nu-latn',{day:'numeric',month:'short'})}</span><i><s style="width:${100*m.sc/m.max}%;background:${m.md?MD[m.md][1]:'var(--g)'}"></s></i><b class="num">${m.sc}/${m.max}</b></div>`).join('')}</div>${bm&&mdOf(bm.sc,l)?`<button class="lnk" data-go="cert">اعرض شهادتك</button>`:''}`:''}</div>
 </div>
 <div class="card"><h2>${icon.test}الأوراق الرسمية للمسابقة</h2><p class="mute" style="margin-top:4px">حلّ ورقة حقيقية من سنوات المسابقة: افتح الورقة من موقع المسابقة، وأجب في ورقة الإجابة هنا، فتُصحَّح بمفتاح الإجابة الرسمي.</p><div class="yrs" id="yrs"><span class="mute">جارٍ التحميل…</span></div></div>
 <div class="card"><h2>${icon.cup}لوحة المتصدرين</h2><p class="mute" style="margin-top:4px">أطول مسافة قفزات في مستوى ${h(LV[l][0])}، بين طلاب صفك، بالاسم الأول فقط.</p><div id="lb"><p class="mute" style="margin-top:10px">جارٍ التحميل…</p></div></div>
@@ -194,11 +202,20 @@ async function home(){
 </section><p class="foot wrap">أسئلة التدريب أصلية من إعداد منصة لمّاح على أسلوب المسابقة، وليست من أوراقها الرسمية. للأوراق الرسمية استخدم زر النماذج الرسمية.</p></main>`);
   loadBoard(l);loadYears(l);sync();
 }
-async function loadYears(l){try{const P=(await papers())[l];const el=$('#yrs');if(!el)return;el.innerHTML=Object.keys(P).sort().reverse().map(y=>{const ms=ST.mocks.filter(m=>m.paper===y&&m.lv===l);const b=ms.length?Math.max(...ms.map(m=>m.raw)):null;return `<button data-paper="${y}">${y}<small>${b==null?P[y].k.length+' سؤالاً':'أفضل: '+b+' / '+ms[0].max}</small></button>`}).join('')}catch(e){const el=$('#yrs');if(el)el.innerHTML='<span class="mute">تعذر تحميل الأوراق.</span>'}}
+async function loadYears(l){try{const P=(await papers())[l];const el=$('#yrs');if(!el)return;el.innerHTML=Object.keys(P).sort().reverse().map(y=>{const ms=ST.mocks.filter(m=>m.paper===y&&m.lv===l&&m.v===3);const b=ms.length?Math.max(...ms.map(m=>m.sc)):null;return `<button data-paper="${y}">${y}<small>${b==null?P[y].k.length+' سؤالاً':'أفضل: '+b+' / '+ms[0].max}</small></button>`}).join('')}catch(e){const el=$('#yrs');if(el)el.innerHTML='<span class="mute">تعذر تحميل الأوراق.</span>'}}
 async function loadBoard(l){const el=$('#lb');try{const r=await call('kBoard',{code:me.code,lv:l});if(!$('#lb'))return;
   if(!r.top||!r.top.length){el.innerHTML='<p style="margin-top:10px">لا أحد في اللوحة بعد. كن أول من يقفز!</p>';return}
   el.innerHTML=`<ol class="lb">${r.top.map((x,i)=>`<li class="${x.me?'me':''}"><b class="num">${i+1}</b><bdi>${h(x.name)}</bdi><b class="num">${x.hops} م</b></li>`).join('')}</ol>${r.rank&&r.rank>r.top.length?`<p class="mute" style="margin-top:8px">ترتيبك: ${r.rank}</p>`:''}`}
   catch(e){if($('#lb'))el.innerHTML='<p class="mute" style="margin-top:10px">تظهر لوحة المتصدرين قريباً.</p>'}}
+
+/* ---------- خطة الأسابيع الستة ---------- */
+function planWeeks(l){const papDone=y=>ST.mocks.some(m=>m.v===3&&m.lv===l&&m.paper===y);let a34=0,a5=0;for(const [id,v] of Object.entries(ST.q)){if(id[1]!=l||!v.n)continue;if(v.p===5)a5++;else if(v.p)a34++}
+  return [{t:'قياس البداية: ورقة 2022 بالزمن الفعلي',d:papDone('2022'),go:'paper:2022',p:''},{t:'أسئلة 3 و4 نقاط (20 سؤالاً)',d:a34>=20,go:'tier34',p:Math.min(a34,20)+' / 20'},{t:'أسئلة 3 و4 نقاط (40 سؤالاً) وقراءة الحلول',d:a34>=40,go:'tier34',p:Math.min(a34,40)+' / 40'},{t:'المسائل الصعبة: أسئلة 5 نقاط (15 سؤالاً)',d:a5>=15,go:'tier5',p:Math.min(a5,15)+' / 15'},{t:'قياس التقدم: ورقة 2024 بالزمن الفعلي',d:papDone('2024'),go:'paper:2024',p:''},{t:'الجاهزية: ورقة 2025، ثم الاختبار التجريبي الرسمي',d:papDone('2025'),go:'paper:2025',p:''}]}
+function planCard(l){const P=(ST.plan||{})[l];
+  if(!P)return `<div class="card"><h2>${icon.hop}خطة الأسابيع الستة</h2><p style="margin-top:4px">خطة تدريب مقترحة قبل المسابقة: قياس البداية، ثم إتقان أسئلة 3 و4 نقاط، ثم المسائل الصعبة، ثم أوراق رسمية بالزمن الفعلي.</p><button class="b p" data-go="plan" style="margin-top:10px">ابدأ الخطة</button></div>`;
+  const W=planWeeks(l),wk=Math.min(6,Math.floor((Date.parse(today())-Date.parse(P.start))/(7*DAY))+1),dn=W.filter(w=>w.d).length;
+  return `<div class="card"><h2>${icon.hop}خطة الأسابيع الستة</h2><p class="mute" style="margin-top:4px">أنت في الأسبوع ${wk} · أنجزت ${dn} من 6</p><div class="hop" aria-hidden="true"><b style="width:${dn/6*100}%"></b></div><ol style="list-style:none;padding:0;margin:12px 0 0;display:grid;gap:8px">${W.map((w,i)=>`<li style="display:grid;grid-template-columns:2.2em 1fr auto;gap:10px;align-items:center;padding:8px 12px;border-radius:14px;background:${i+1===wk&&!w.d?'var(--soft)':'transparent'};border:1px solid var(--line)"><b class="num" style="width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:${w.d?'var(--ok)':'var(--soft)'};color:${w.d?'var(--bg)':'inherit'}">${w.d?'✓':i+1}</b><span>${w.t}${w.p?` <span class="mute num" style="font-size:14px">(${w.p})</span>`:''}</span>${w.d?'':`<button class="b s" data-go="${w.go}">ابدأ</button>`}</li>`).join('')}</ol><p class="mute" style="font-size:14px;margin-top:10px">${EXAMTIP}</p></div>`}
+const planW=l=>planWeeks(l).filter(w=>w.d).length;
 
 /* ---------- الجلسات ---------- */
 function order(list){const un=sh(list.filter(q=>!ST.q[q.id])),wr=sh(list.filter(q=>ST.q[q.id]&&!ST.q[q.id].r)),rt=sh(list.filter(q=>ST.q[q.id]&&ST.q[q.id].r));return [...un,...wr,...rt]}
@@ -208,9 +225,10 @@ async function start(kind,arg){
   else if(kind==='daily'){list=[dailyQ(l)];title='تحدي اليوم'}
   else if(kind==='pouch'){const now=Date.now(),ids=Object.entries(ST.pouch).sort((a,b)=>(a[1].due>now)-(b[1].due>now)||a[1].due-b[1].due).map(([id])=>id);for(const id of ids)await getBank(+id[1]);list=ids.map(byId).filter(Boolean).slice(0,10);title='جيب الكنغر'}
   else if(kind==='skill'){list=order(qs.filter(q=>q.sk===arg)).slice(0,10);title=SK[arg]}
-  else if(kind==='mock'){list=[3,4,5].flatMap(t=>order(qs.filter(q=>q.pt===t)).slice(0,10));title='الاختبار بالنظام الرسمي'}
+  else if(kind==='mock'){list=[3,4,5].flatMap(t=>order(qs.filter(q=>q.pt===t)).slice(0,NQ(l)/3));title='اختبار محاكٍ'}
+  else if(kind==='tier'){list=order(qs.filter(q=>arg.includes(q.pt))).slice(0,10);title=arg.length>1?'أسئلة 3 و4 نقاط':'أسئلة 5 نقاط'}
   if(!list||!list.length){toast('لا توجد أسئلة هنا الآن.');return}
-  run={kind,arg,l,title,qs:list,i:0,a:list.map(()=>({c:-1,done:0,s:0})),t0:Date.now(),end:kind==='mock'?Date.now()+MOCK.min*60000:0};
+  run={kind,arg,l,title,qs:list,i:0,a:list.map(()=>({c:-1,done:0,s:0})),t0:Date.now(),end:kind==='mock'?Date.now()+TIME(list.length)*60000:0};
   quiz();
 }
 function quiz(){
@@ -221,11 +239,11 @@ function quiz(){
   const doneN=r.a.filter(a=>a.done||(mock&&a.c>=0)).length;
   show(`<div class="quiz"><div class="top"><span><b>${h(r.title)}</b> · <span class="pt pt${q.pt}">${q.pt} نقاط</span> <span class="mute num">${r.i+1} / ${r.qs.length}</span></span>${mock&&!r.review?'<span class="clk num" id="clk"></span>':''}<button class="b s" data-go="quit">${r.review?'رجوع':'خروج'}</button></div>
 <div class="hop" aria-hidden="true"><b style="width:${100*doneN/r.qs.length}%"></b></div>
-${mock?`<div class="steps">${r.qs.map((x,k)=>`<button data-j="${k}" class="${k===r.i?'cur ':''}${r.review?(r.a[k].c<0?'k':r.a[k].c===x.a?'y':'n'):(r.a[k].c>=0?'did':'')}" aria-label="السؤال ${k+1}">${k+1}</button>`).join('')}</div>`:''}
+${mock?`<div class="steps">${r.qs.map((x,k)=>`<button data-j="${k}" class="${k===r.i?'cur ':''}${r.review?(r.a[k].c<0?'k':r.a[k].c===x.a?'y':'n'):(r.a[k].c>=0?'did':'')}${!r.review&&r.a[k].f?' fl':''}" aria-label="السؤال ${k+1}">${k+1}</button>`).join('')}</div>`:''}
 <p class="q">${tx(q.ar)}</p>${ST.en?`<p class="en" dir="ltr" lang="en">${tx(q.en)}</p>`:''}
 ${img?`<div class="fig">${img}</div>`:''}
 <div class="opts">${q.oa.map(opt).join('')}</div>
-${mock&&!r.review&&A.c>=0?'<div><button class="lnk" data-go="clear">إلغاء اختياري (ترك السؤال)</button></div>':''}
+${mock&&!r.review?`<div style="display:flex;gap:10px;flex-wrap:wrap"><button class="b s" data-go="flag" aria-pressed="${!!A.f}">${A.f?'⚑ عليه علامة':'⚑ ضع علامة'}</button>${A.c>=0?'<button class="lnk" data-go="clear">إلغاء اختياري</button>':''}</div>`:''}
 ${rev?`<div class="ex"><b>${A.c===q.a?'إجابة صحيحة. قفزة '+(q.pt===3?'صغيرة':q.pt===4?'متوسطة':'كبيرة')+'!':A.c<0?'تركت هذا السؤال.':'الإجابة الصحيحة: '+AR[q.a]+'. دخل السؤال جيب الكنغر وسيعود إليك.'}</b>\n${tx(q.xa)}${ST.en?`<div class="en" dir="ltr" lang="en">${tx(q.xe)}</div>`:''}</div>`:''}
 <div class="tools"><button class="b s" data-go="save">${inP?'محفوظ في الجيب ✓':'احفظ في الجيب'}</button><button class="b s" data-go="en">${ST.en?'إخفاء الإنجليزية':'English'}</button></div>
 <div class="nav">${r.i>0&&(mock||r.review)?'<button class="b" data-go="prev">السابق</button>':''}${mock&&!r.review?(r.i<r.qs.length-1?'<button class="b p grow" data-go="next">التالي</button>':'<button class="b p grow" data-go="finish">إنهاء الاختبار</button>'):(r.review?(r.i<r.qs.length-1?'<button class="b p grow" data-go="next">التالي</button>':''):(A.done?`<button class="b p grow" data-go="${r.i<r.qs.length-1?'next':'done'}">${r.i<r.qs.length-1?'التالي':'النتيجة'}</button>`:'<button class="b p grow" data-go="check" '+(A.c<0?'disabled':'')+'>تحقق</button>'))}</div></div>`);
@@ -236,25 +254,24 @@ function check(){const r=run,q=r.qs[r.i],A=r.a[r.i];lap();A.done=1;const ok=A.c=
   if(r.kind==='daily'){const t=today(),s=ST.streak;ST.daily[r.l]=Object.assign(ST.daily[r.l]||{},{done:1,ok:ok?1:0});if(s.last!==t){s.n=s.last===dayAdd(t,-1)?s.n+1:1;s.last=t}save()}
   quiz()}
 function finish(auto){
-  const r=run;lap();let off=30,right=0,wrong=0;const by={3:[0,0,0],4:[0,0,0],5:[0,0,0]};
-  r.qs.forEach((q,k)=>{const c=r.a[k].c;by[q.pt][2]++;if(c<0)return;const ok=c===q.a;if(ok){off+=q.pt;right++;by[q.pt][0]++}else{off-=q.pt/4;wrong++;by[q.pt][1]++}record(q,ok,c,'mock',r.a[k].s)});
-  off=Math.round(off*100)/100;ST.mocks.push({at:Date.now(),lv:r.l,off,right,wrong,n:r.qs.length});ST.mocks=ST.mocks.slice(-40);save();
-  r.review=1;r.off=off;r.right=right;r.wrong=wrong;r.by=by;result(auto);sync()}
-function medal(off){return MEDAL.find(m=>off>=m[0])}
+  const r=run;lap();let sc=0,right=0,wrong=0;const by={3:[0,0,0],4:[0,0,0],5:[0,0,0]},max=r.qs.reduce((a,q)=>a+q.pt,0);
+  r.qs.forEach((q,k)=>{const c=r.a[k].c;by[q.pt][2]++;if(c<0)return;const ok=c===q.a;if(ok){sc+=q.pt;right++;by[q.pt][0]++}else{wrong++;by[q.pt][1]++}record(q,ok,c,'mock',r.a[k].s)});
+  const md=mdOf(sc,r.l);ST.mocks.push({v:3,at:Date.now(),lv:r.l,sc,max,off:Math.round(sc*120/max*100)/100,md,right,wrong,n:r.qs.length});ST.mocks=ST.mocks.slice(-60);save();
+  r.review=1;r.sc=sc;r.max=max;r.right=right;r.wrong=wrong;r.by=by;result(auto);sync()}
+const best3=l=>{const ms=ST.mocks.filter(m=>m.v===3&&m.lv===l);return ms.length?ms.reduce((a,b)=>b.sc/b.max>a.sc/a.max?b:a):null};
 let PAPERS=null;async function papers(){if(!PAPERS){const r=await fetch('papers.json',{cache:'no-cache'});PAPERS=await r.json()}return PAPERS}
 function result(auto){
-  const r=run,mock=r.kind==='mock';const right=mock?r.right:r.qs.filter((q,k)=>r.a[k].c===q.a).length;const gained=r.qs.reduce((a,q,k)=>a+(r.a[k].c===q.a?q.pt:0),0);const md=mock&&medal(r.off);
-  show(`<header class="wrap">${logo}</header><main class="wrap grid" style="padding-top:10px;padding-bottom:30px"><h1>${mock?'نتيجة الاختبار':'انتهت الجولة'}</h1>${auto?'<p>انتهى الوقت، فأُنهي الاختبار تلقائياً.</p>':''}
-<div class="facts">${mock?`<div><span class="big num">${r.off} / 150</span><span class="mute">الدرجة بالنظام الرسمي</span></div><div><span class="big num">${right}</span><span class="mute">صحيحة</span></div><div><span class="big num">${r.wrong}</span><span class="mute">خاطئة</span></div><div><span class="big num">${r.qs.length-right-r.wrong}</span><span class="mute">متروكة</span></div>`:`<div><span class="big num">${right} / ${r.qs.length}</span><span class="mute">إجابات صحيحة</span></div><div><span class="big num">+${gained} م</span><span class="mute">قفزات هذه الجولة</span></div>`}</div>
-${mock?`<div class="card"><h2>حسب فئة النقاط</h2><div class="bars" style="margin-top:10px">${[3,4,5].map(t=>`<div class="bar"><span><span class="pt pt${t}">${t} نقاط</span></span><i><s style="width:${100*r.by[t][0]/r.by[t][2]}%"></s></i><b class="num">${r.by[t][0]} / ${r.by[t][2]}</b></div>`).join('')}</div><p class="mute" style="margin-top:10px">كل إجابة خاطئة خصمت ربع درجة السؤال. ${r.wrong?'لو تركت الأسئلة الخاطئة لكانت درجتك '+Math.round((r.off+r.qs.reduce((a,q,k)=>a+(r.a[k].c>=0&&r.a[k].c!==q.a?q.pt/4:0),0))*100)/100+'.':''}</p></div>
-${md?`<div class="card" style="border:2px solid ${md[2]}"><h2>${icon.cup}حصلت على شهادة إنجاز ${md[1]}</h2><p style="margin:6px 0 12px">تجاوزت ${md[0]} نقطة. اعرض شهادتك واطبعها.</p><button class="b p" data-go="cert">اعرض الشهادة</button></div>`:'<p>تُمنح شهادة الإنجاز التدريبية من 80 نقطة فأكثر. واصل التدريب!</p>'}`:''}
+  const r=run,mock=r.kind==='mock';const right=mock?r.right:r.qs.filter((q,k)=>r.a[k].c===q.a).length;const gained=r.qs.reduce((a,q,k)=>a+(r.a[k].c===q.a?q.pt:0),0);
+  show(`<header class="wrap">${logo}</header><main class="wrap grid" style="padding-top:10px;padding-bottom:30px"><h1>${mock?'نتيجة الاختبار المحاكي':'انتهت الجولة'}</h1>${auto?'<p>انتهى الوقت، فأُنهي الاختبار تلقائياً.</p>':''}
+<div class="facts">${mock?`<div><span class="big num">${r.sc} / ${r.max}</span><span class="mute">الدرجة بنظام موهبة</span></div><div><span class="big num">${right}</span><span class="mute">صحيحة</span></div><div><span class="big num">${r.wrong}</span><span class="mute">خاطئة</span></div><div><span class="big num">${r.qs.length-right-r.wrong}</span><span class="mute">بلا إجابة</span></div>`:`<div><span class="big num">${right} / ${r.qs.length}</span><span class="mute">إجابات صحيحة</span></div><div><span class="big num">+${gained} م</span><span class="mute">قفزات هذه الجولة</span></div>`}</div>
+${mock?medalBox(r.sc,r.max,r.l)+`<div class="card"><h2>حسب فئة النقاط</h2><div class="bars" style="margin-top:10px">${[3,4,5].map(t=>`<div class="bar"><span><span class="pt pt${t}">${t} نقاط</span></span><i><s style="width:${100*r.by[t][0]/r.by[t][2]}%"></s></i><b class="num">${r.by[t][0]} / ${r.by[t][2]}</b></div>`).join('')}</div></div>`:''}
 <div style="display:flex;gap:10px;flex-wrap:wrap">${mock?'<button class="b p" data-go="review">راجع الإجابات والشرح</button>':''}<button class="b ${mock?'':'p'}" data-go="again">${mock?'اختبار جديد':'جولة جديدة'}</button><button class="b" data-go="home">العودة إلى الرحلة</button></div></main>`)}
 function cert(){
-  const l=ST.lv||1,ms=ST.mocks.filter(m=>m.lv===l&&m.off!=null);if(!ms.length)return home();const m=ms.reduce((a,b)=>b.off>a.off?b:a),md=medal(m.off);if(!md)return home();
+  const l=ST.lv||1,m=best3(l);if(!m||!mdOf(m.sc,l))return home();const md=mdOf(m.sc,l),g=gradeFor(l);
   show(`<div class="noprint wrap" style="display:flex;gap:10px;padding-top:12px;flex-wrap:wrap"><button class="b p" data-go="print">طباعة أو حفظ PDF</button><button class="b" data-go="home">رجوع</button></div>
-<div class="cert"><svg class="medal" viewBox="0 0 96 96" aria-hidden="true"><path d="M30 4h14l8 30-10 6ZM66 4H52l-8 30 10 6Z" fill="#2f8f3e"/><circle cx="48" cy="60" r="30" fill="${md[2]}"/><circle cx="48" cy="60" r="22" fill="none" stroke="#fff" stroke-width="3"/><text x="48" y="70" text-anchor="middle" font-family="Cairo,sans-serif" font-weight="800" font-size="26" fill="#fff">${Math.floor(m.off)}</text></svg>
-<p style="font-weight:700;color:#5c6a5a">شهادة إنجاز تدريبية · ${md[1]}</p><h1>تدريبات مسابقة كانجارو</h1><p style="margin-top:14px">تشهد منصة لمّاح بأن الطالب/ة</p><p class="nm"><bdi>${h(me.name)}</bdi></p>
-<p>${m.paper?`حقّق <b>${m.raw}</b> نقطة من ${m.max} في الورقة الرسمية لمسابقة ${m.paper}`:`حقّق <b>${m.off}</b> نقطة من 150 في اختبار محاكٍ بنظام المسابقة الرسمي`}<br>لمستوى ${h(LV[l][0])} بتاريخ ${new Date(m.at).toLocaleDateString('ar-SA-u-ca-gregory-nu-latn',{day:'numeric',month:'long',year:'numeric'})}</p>
+<div class="cert"><svg class="medal" viewBox="0 0 96 96" aria-hidden="true"><path d="M30 4h14l8 30-10 6ZM66 4H52l-8 30 10 6Z" fill="#2f8f3e"/><circle cx="48" cy="60" r="30" fill="${MD[md][1]}"/><circle cx="48" cy="60" r="22" fill="none" stroke="#fff" stroke-width="3"/><text x="48" y="70" text-anchor="middle" font-family="Cairo,sans-serif" font-weight="800" font-size="26" fill="#fff">${m.sc}</text></svg>
+<p style="font-weight:700;color:#5c6a5a">شهادة إنجاز تدريبية · مستوى الميدالية ${MD[md][0]}</p><h1>تدريبات مسابقة كانجارو</h1><p style="margin-top:14px">تشهد منصة لمّاح بأن الطالب/ة</p><p class="nm"><bdi>${h(me.name)}</bdi></p>
+<p>حقّق <b>${m.sc}</b> نقطة من ${m.max} ${m.paper?'في الورقة الرسمية لمسابقة '+m.paper:'في اختبار محاكٍ'}<br>لمستوى ${h(LV[l][0])}، وهي في حدود الميدالية ${MD[md][0]} لـ${GN[g]} في دورة 2026، بتاريخ ${new Date(m.at).toLocaleDateString('ar-SA-u-ca-gregory-nu-latn',{day:'numeric',month:'long',year:'numeric'})}</p>
 <p style="margin-top:22px;font-size:14px;color:#5c6a5a">شهادة تدريبية من منصة لمّاح، وليست صادرة عن مسابقة كانجارو الرسمية. رمز التحقق: <span dir="ltr">${h(me.code)}-${m.at.toString(36).slice(-5).toUpperCase()}</span></p></div>`)}
 
 /* ---------- الأوراق الرسمية ---------- */
@@ -267,9 +284,9 @@ function paperView(){
   if(p.started&&!p.done)return examView();
   const n=p.n,L=['A','B','C','D','E'];
   const rows=p.a.map((c,i)=>{const k=L.indexOf(p.P.k[i]);return `<div class="srow"><b class="n">${i+1}</b><span class="pt pt${secPt(i,n)}" style="text-align:center">${secPt(i,n)}</span>${AR.map((t,j)=>{let cls='';if(j===k&&c===j)cls='y';else if(c===j)cls='n';else if(j===k)cls='k';return `<button disabled class="${cls}" aria-label="السؤال ${i+1} الخيار ${t}">${t} ${EN[j]}</button>`}).join('')}</div>`}).join('');
-  const res=p.done?`<div class="card" style="margin-top:12px"><h2>النتيجة</h2><div class="facts"><div><span class="big num">${p.raw} / ${p.max}</span><span class="mute">الدرجة بالنظام الرسمي</span></div><div><span class="big num">${p.right}</span><span class="mute">صحيحة</span></div><div><span class="big num">${p.wrong}</span><span class="mute">خاطئة</span></div><div><span class="big num">${n-p.right-p.wrong}</span><span class="mute">متروكة</span></div></div><p class="mute">في ورقة الإجابة أدناه: الأخضر إجابة صحيحة، والأحمر خطأ، والإطار الأخضر هو الإجابة الصحيحة.</p><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px">${p.P.s?`<a class="b p" href="${p.P.s}" target="_blank" rel="noopener">الحلول الكاملة للورقة</a>`:''}<a class="b" href="${p.P.q}" target="_blank" rel="noopener">ورقة الأسئلة</a>${medal(p.off)?'<button class="b" data-go="cert">اعرض شهادتك</button>':''}<button class="b" data-go="home">العودة إلى الرحلة</button></div></div><div class="sheet">${rows}</div>`:'';
+  const res=p.done?`<div class="card" style="margin-top:12px"><h2>النتيجة</h2><div class="facts"><div><span class="big num">${p.raw} / ${p.max}</span><span class="mute">الدرجة بنظام موهبة</span></div><div><span class="big num">${p.right}</span><span class="mute">صحيحة</span></div><div><span class="big num">${p.wrong}</span><span class="mute">خاطئة</span></div><div><span class="big num">${n-p.right-p.wrong}</span><span class="mute">بلا إجابة</span></div></div><p class="mute">في ورقة الإجابة أدناه: الأخضر إجابة صحيحة، والأحمر خطأ، والإطار الأخضر هو الإجابة الصحيحة.</p><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px">${p.P.s?`<a class="b p" href="${p.P.s}" target="_blank" rel="noopener">الحلول الكاملة للورقة</a>`:''}<a class="b" href="${p.P.q}" target="_blank" rel="noopener">ورقة الأسئلة</a><button class="b" data-go="home">العودة إلى الرحلة</button></div></div>${medalBox(p.raw,p.max,p.l)}<div class="sheet">${rows}</div>`:'';
   show(`<div class="quiz"><div class="top"><span><b>الورقة الرسمية ${p.y}</b> · <span class="mute">${h(LV[p.l][0])}</span></span><button class="b s" data-go="pquit">رجوع</button></div>
-  ${p.done?res:`<div class="card" style="margin-top:12px"><h2>قبل أن تبدأ</h2><p style="margin-top:6px">${n} سؤالاً في ${MOCK.min} دقيقة. تظهر لك ورقة الأسئلة الرسمية في الصفحة نفسها، وبجانبها ورقة الإجابة والمؤقت. تبدأ بـ${n} نقطة، وتكسب درجة السؤال عند الصواب، ويُخصم ربعها عند الخطأ، ولا يُخصم شيء عند الترك. الدرجة الكاملة ${n*5}.</p><div style="margin-top:14px"><button class="b p" data-go="pstart">ابدأ الاختبار</button></div><p class="mute" style="font-size:14px;margin-top:10px">الورقة منشورة على موقع مسابقة كانجارو في المملكة، وتُعرض هنا كما هي.</p></div>`}</div>`);
+  ${p.done?res:`<div class="card" style="margin-top:12px"><h2>قبل أن تبدأ</h2><p style="margin-top:6px">${n} سؤالاً في ${TIME(n)} دقيقة كما في المسابقة. تظهر لك ورقة الأسئلة الرسمية في الصفحة نفسها، وبجانبها ورقة الإجابة والمؤقت. الدرجة الكاملة ${n*4}، ولا خصم على الخطأ.</p><p class="mute" style="font-size:14px;margin-top:6px">${EXAMTIP}</p><div style="margin-top:14px"><button class="b p" data-go="pstart">ابدأ الاختبار</button></div><p class="mute" style="font-size:14px;margin-top:10px">الورقة منشورة على موقع مسابقة كانجارو في المملكة، وتُعرض هنا كما هي.</p></div>`}</div>`);
 }
 function examView(){
   const p=pap;
@@ -283,21 +300,21 @@ function padRender(){
   const p=pap,i=p.cur||0,n=p.n,c=p.a[i],done=p.a.filter(x=>x>=0).length,el=$('#pad');if(!el)return;
   el.innerHTML=`<div style="display:flex;align-items:center;gap:8px;justify-content:space-between"><b style="font:800 20px Cairo,sans-serif">السؤال ${i+1}</b><span class="pt pt${secPt(i,n)}">${secPt(i,n)} نقاط</span><span class="mute num" style="font-size:14px">أجبت ${done} / ${n}</span></div>
   <div class="pch" role="group" aria-label="اختر إجابة السؤال ${i+1}">${AR.map((t,j)=>`<button data-pc="${j}" aria-pressed="${c===j}">${t}<br><small style="font:600 12px Tajawal,sans-serif">${EN[j]}</small></button>`).join('')}</div>
-  <div style="display:flex;gap:8px"><button class="b s" data-go="pprev" ${i?'':'disabled'}>السابق</button><button class="b s" data-go="pclear" ${c>=0?'':'disabled'}>ترك السؤال</button><button class="b s" data-go="pnext" ${i<n-1?'':'disabled'} style="margin-inline-start:auto">التالي</button></div>
-  <div class="pgrid">${p.a.map((x,k)=>`<button data-pj="${k}" class="${x>=0?'did ':''}${k===i?'cur':''}" aria-label="السؤال ${k+1}">${k+1}</button>`).join('')}</div>`;
+  <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="b s" data-go="pflag" aria-pressed="${!!(p.f&&p.f[i])}">${p.f&&p.f[i]?'⚑ عليه علامة':'⚑ علامة'}</button><button class="b s" data-go="pprev" ${i?'':'disabled'}>السابق</button><button class="b s" data-go="pclear" ${c>=0?'':'disabled'}>ترك السؤال</button><button class="b s" data-go="pnext" ${i<n-1?'':'disabled'} style="margin-inline-start:auto">التالي</button></div>
+  <div class="pgrid">${p.a.map((x,k)=>`<button data-pj="${k}" class="${x>=0?'did ':''}${k===i?'cur ':''}${p.f&&p.f[k]?'fl':''}" aria-label="السؤال ${k+1}">${k+1}</button>`).join('')}</div>`;
 }
-function pfinish(auto){const p=pap,n=p.n,L=['A','B','C','D','E'];let raw=n,right=0,wrong=0;p.a.forEach((c,i)=>{if(c<0)return;const pt=secPt(i,n);if(L[c]===p.P.k[i]){raw+=pt;right++}else{raw-=pt/4;wrong++}});
-  raw=Math.round(raw*100)/100;p.max=n*5;p.raw=raw;p.right=right;p.wrong=wrong;p.off=Math.round(raw*150/p.max*100)/100;p.done=1;
-  ST.mocks.push({at:Date.now(),lv:p.l,off:p.off,raw,max:p.max,right,wrong,n,paper:p.y});ST.mocks=ST.mocks.slice(-60);save();sync();paperView();if(auto)toast('انتهى الوقت، فصُحّحت الورقة تلقائياً.')}
+function pfinish(auto){const p=pap,n=p.n,L=['A','B','C','D','E'];let sc=0,right=0,wrong=0;p.a.forEach((c,i)=>{if(c<0)return;const pt=secPt(i,n);if(L[c]===p.P.k[i]){sc+=pt;right++}else wrong++});
+  p.max=n*4;p.raw=sc;p.right=right;p.wrong=wrong;p.done=1;const md=mdOf(sc,p.l);
+  ST.mocks.push({v:3,at:Date.now(),lv:p.l,sc,max:p.max,off:Math.round(sc*120/p.max*100)/100,md,right,wrong,n,paper:p.y});ST.mocks=ST.mocks.slice(-60);save();sync();paperView();if(auto)toast('انتهى الوقت، فصُحّحت الورقة تلقائياً.')}
 
 /* ---------- الأحداث ---------- */
 const GO={
   out:()=>{dlg.innerHTML=`<h2>تسجيل الخروج؟</h2><p style="margin:10px 0 16px">احفظ رمزك <b dir="ltr">${h(me.code)}</b> لتعود إلى تقدمك.</p><div style="display:flex;gap:10px"><button class="b p" id="y">خروج</button><button class="b" id="n">رجوع</button></div>`;dlg.showModal();$('#y').onclick=()=>{dlg.close();mem.set('code');me=null;gate()};$('#n').onclick=()=>dlg.close()},
-  daily:()=>start('daily'),pouch:()=>start('pouch'),mock:()=>start('mock'),cert:cert,home:()=>{run=null;home()},print:()=>window.print(),
+  daily:()=>start('daily'),plan:()=>{const l=ST.lv||1;ST.plan=ST.plan||{};ST.plan[l]={start:today()};save();sync();home()},tier34:()=>start('tier',[3,4]),tier5:()=>start('tier',[5]),flag:()=>{const A=run.a[run.i];A.f=!A.f;quiz()},pflag:()=>{const i=pap.cur||0;pap.f=pap.f||[];pap.f[i]=!pap.f[i];padRender()},pouch:()=>start('pouch'),mock:()=>start('mock'),cert:cert,home:()=>{run=null;home()},print:()=>window.print(),
   check:check,next:()=>{lap();run.i++;quiz()},prev:()=>{lap();run.i--;quiz()},done:()=>result(),review:()=>{run.i=0;quiz()},again:()=>start(run.kind,run.arg),
   clear:()=>{run.a[run.i].c=-1;quiz()},
-  pstart:()=>{pap.started=1;pap.cur=0;pap.end=Date.now()+MOCK.min*60000;paperView()},
-  pprev:()=>{pap.cur=Math.max(0,(pap.cur||0)-1);padRender()},pnext:()=>{pap.cur=Math.min(pap.n-1,(pap.cur||0)+1);padRender()},pclear:()=>{pap.a[pap.cur||0]=-1;padRender()},
+  pstart:()=>{pap.started=1;pap.cur=0;pap.f=[];pap.end=Date.now()+TIME(pap.n)*60000;paperView()},
+  pprev:()=>{clearTimeout(pap.tm);pap.cur=Math.max(0,(pap.cur||0)-1);padRender()},pnext:()=>{clearTimeout(pap.tm);pap.cur=Math.min(pap.n-1,(pap.cur||0)+1);padRender()},pclear:()=>{pap.a[pap.cur||0]=-1;padRender()},
   preload:()=>{const f=$('#pdf');if(f)f.src=viewer(pap.P.q)+'&r='+Date.now()},
   pfinish:()=>{const left=pap.a.filter(c=>c<0).length;dlg.innerHTML=`<h2>إنهاء الورقة؟</h2><p style="margin:10px 0 16px">${left?'تركت '+left+' من الأسئلة، ولن يُخصم عليها شيء.':'أجبت عن كل الأسئلة.'}</p><div style="display:flex;gap:10px"><button class="b p" id="y">إنهاء وتصحيح</button><button class="b" id="n">متابعة</button></div>`;dlg.showModal();$('#y').onclick=()=>{dlg.close();pfinish()};$('#n').onclick=()=>dlg.close()},
   pquit:()=>{if(pap&&pap.started&&!pap.done&&pap.a.some(c=>c>=0)){dlg.innerHTML='<h2>الخروج من الورقة؟</h2><p style="margin:10px 0 16px">لن تُحفظ إجاباتك.</p><div style="display:flex;gap:10px"><button class="b p" id="y">خروج</button><button class="b" id="n">متابعة</button></div>';dlg.showModal();$('#y').onclick=()=>{dlg.close();pap=null;home()};$('#n').onclick=()=>dlg.close()}else{pap=null;home()}},
@@ -313,10 +330,11 @@ app.addEventListener('click',async e=>{
   if(d.st!=null){await start('station',+d.st);return}
   if(d.sk){await start('skill',d.sk);return}
   if(d.paper){await startPaper(d.paper);return}
-  if(d.pc!=null&&pap){const i=pap.cur||0,j=+d.pc;pap.a[i]=j;if(i<pap.n-1)setTimeout(()=>{pap.cur=i+1;padRender()},250);padRender();return}
-  if(d.pj!=null&&pap){pap.cur=+d.pj;padRender();return}
+  if(d.pc!=null&&pap){const i=pap.cur||0,j=+d.pc;pap.a[i]=j;clearTimeout(pap.tm);if(i<pap.n-1)pap.tm=setTimeout(()=>{if((pap.cur||0)===i){pap.cur=i+1;padRender()}},300);padRender();return}
+  if(d.pj!=null&&pap){clearTimeout(pap.tm);pap.cur=+d.pj;padRender();return}
   if(d.j){lap();run.i=+d.j;quiz();return}
   if(d.c&&run&&!t.disabled){run.a[run.i].c=+d.c;quiz();return}
+  if(d.go&&d.go.startsWith('paper:')){await startPaper(d.go.slice(6));return}
   if(d.go&&GO[d.go])await GO[d.go]();
   }catch(err){toast(err.message)}
 });
