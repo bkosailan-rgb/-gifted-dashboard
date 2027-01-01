@@ -187,6 +187,7 @@ async function home(){
 <div class="lv" role="group" aria-label="المستوى">${[1,2,3,4,5].map(k=>`<button data-lv="${k}" aria-pressed="${k===l}">${LV[k][0]}</button>`).join('')}</div>${land}</section>
 <section class="wrap grid" style="gap:18px;padding-bottom:10px">
 <div class="card journey"><h2>${icon.hop}رحلة القفزات</h2><p class="mute" style="margin-top:4px">10 محطات في كل منها 15 سؤالاً. كل إجابة صحيحة قفزة: 3 نقاط قفزة صغيرة، و5 نقاط قفزة كبيرة. تُفتح المحطة التالية بعد 8 إجابات صحيحة.</p>${journeySvg(l)}<div class="row" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">${cur?`<button class="b p" data-st="${cur.k}">أكمل المحطة ${cur.k+1}</button><span class="mute num">${cur.c} من 15 صحيحة</span>`:'<b>أنهيت الرحلة كاملة في هذا المستوى!</b>'}</div></div>
+<div id="exc"></div>
 ${planCard(l)}
 <div class="cols">
 <div class="card"><h2>${icon.sun}تحدي اليوم</h2><p class="mute" style="margin-top:4px">مسألة واحدة كل يوم. حافظ على سلسلة أيامك.</p><div class="streak" aria-label="آخر 7 أيام">${Array.from({length:7},(_,i)=>`<i class="${i<Math.min(sr.n,7)?'on':''}">${i+1}</i>`).join('')}</div>${dd.done?`<p><b>${dd.ok?'أحسنت! حللت تحدي اليوم.':'حاولت تحدي اليوم.'}</b> عد غداً لتحدٍّ جديد.</p>`:`<button class="b p" data-go="daily">حلّ تحدي اليوم</button> <span class="pt pt${dq.pt}">${dq.pt} نقاط</span>`}</div>
@@ -200,8 +201,12 @@ ${planCard(l)}
 <div class="card"><h2>${icon.cup}لوحة المتصدرين</h2><p class="mute" style="margin-top:4px">أطول مسافة قفزات في مستوى ${h(LV[l][0])}، بين طلاب صفك، بالاسم الأول فقط.</p><div id="lb"><p class="mute" style="margin-top:10px">جارٍ التحميل…</p></div></div>
 <div class="card"><h2>مصادر الاستعداد</h2><div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px"><a class="b s" href="${OFFICIAL}" target="_blank" rel="noopener">النماذج الرسمية للمسابقة</a>${['إثراءات','فيديوهات','دورات'].map((t,i)=>`<a class="b s" href="${DF+BAG[l][i]}" target="_blank" rel="noopener">${t}</a>`).join('')}</div></div>
 </section><p class="foot wrap">أسئلة التدريب أصلية من إعداد منصة لمّاح على أسلوب المسابقة، وليست من أوراقها الرسمية. للأوراق الرسمية استخدم زر النماذج الرسمية.</p></main>`);
-  loadBoard(l);loadYears(l);sync();
+  loadBoard(l);loadYears(l);loadEx(l);sync();
 }
+let EX=null;const EXS={};
+async function loadEx(l){try{if(!EX)EX=await fetch('examples.json',{cache:'no-cache'}).then(r=>r.json());exRender(l)}catch(e){}}
+function exRender(l){const el=$('#exc');if(!el||!EX)return;const E=EX[l];
+  el.innerHTML=`<div class="card"><h2>${icon.skill}أمثلة محلولة لفئتك</h2><p class="mute" style="margin-top:4px">فئة ${E.name}. ابدأ بـ<b>${E.focus[0]}</b>، ولا تهمل <b>${E.focus[1]}</b>. حاول أن تحل قبل أن ترى الفكرة.</p>${E.ex.map((x,i)=>{const c=EXS[l+':'+i];const done=c!=null;return `<div style="border:1px solid var(--line);border-radius:18px;margin-top:14px;overflow:hidden"><div style="display:flex;justify-content:space-between;align-items:center;padding:8px 14px;background:var(--soft)"><b>مثال ${i+1}: ${x.t}</b><span class="pt pt${x.pt}">${x.pt} نقاط</span></div><div style="padding:12px 14px"><p style="white-space:pre-line">${h(x.q)}</p>${x.img?`<div class="fig" style="max-width:240px;margin-inline:auto">${x.img}</div>`:''}<div style="display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:10px">${x.o.map((o,j)=>`<button class="b s" data-ex="${l}:${i}:${j}" style="padding:4px;border-width:2px;${done&&j===x.a?'border-color:var(--ok);background:var(--ok);color:var(--bg)':done&&j===c?'border-color:var(--bad);background:var(--bad);color:var(--bg)':''}" ${done?'disabled':''}>${h(o)}</button>`).join('')}</div>${done?`<div class="ex" style="margin:12px 0 0"><b>${c===x.a?'أحسنت!':'الجواب: '+h(x.o[x.a])}</b>\n<b style="color:var(--och)">الفكرة:</b> ${h(x.idea)}</div>`:''}</div></div>`}).join('')}${E.ex.every((x,i)=>EXS[l+':'+i]!=null)?`<div class="ex" style="margin:14px 0 0;background:light-dark(#fff4d6,#3a3216)"><b>ما الذي تتعلمه من المثالين؟</b>\n${h(E.learn)}</div>`:''}</div>`}
 async function loadYears(l){try{const P=(await papers())[l];const el=$('#yrs');if(!el)return;el.innerHTML=Object.keys(P).sort().reverse().map(y=>{const ms=ST.mocks.filter(m=>m.paper===y&&m.lv===l&&m.v===3);const b=ms.length?Math.max(...ms.map(m=>m.sc)):null;return `<button data-paper="${y}">${y}<small>${b==null?P[y].k.length+' سؤالاً':'أفضل: '+b+' / '+ms[0].max}</small></button>`}).join('')}catch(e){const el=$('#yrs');if(el)el.innerHTML='<span class="mute">تعذر تحميل الأوراق.</span>'}}
 async function loadBoard(l){const el=$('#lb');try{const r=await call('kBoard',{code:me.code,lv:l});if(!$('#lb'))return;
   if(!r.top||!r.top.length){el.innerHTML='<p style="margin-top:10px">لا أحد في اللوحة بعد. كن أول من يقفز!</p>';return}
@@ -330,6 +335,7 @@ app.addEventListener('click',async e=>{
   if(d.st!=null){await start('station',+d.st);return}
   if(d.sk){await start('skill',d.sk);return}
   if(d.paper){await startPaper(d.paper);return}
+  if(d.ex){const [l,i,j]=d.ex.split(':');EXS[l+':'+i]=+j;exRender(+l);return}
   if(d.pc!=null&&pap){const i=pap.cur||0,j=+d.pc;pap.a[i]=j;clearTimeout(pap.tm);if(i<pap.n-1)pap.tm=setTimeout(()=>{if((pap.cur||0)===i){pap.cur=i+1;padRender()}},300);padRender();return}
   if(d.pj!=null&&pap){clearTimeout(pap.tm);pap.cur=+d.pj;padRender();return}
   if(d.j){lap();run.i=+d.j;quiz();return}
